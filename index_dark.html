@@ -1,0 +1,3061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAIVALYA SAHYADRI (कैवल्य) — Sacred Mountain Expeditions & Editorial Landscape Archive | Mumbai • Lonavala • Pune</title>
+<meta name="description" content="Discovering sacred peaks and framing wilderness along the Mumbai-Pune corridor. Curated Sahyadri climbs, ancient basalt forts, and starlight bivouacs.">
+<style>
+  :root {
+    --bg-void: #060A08;
+    --surface: #0E1612;
+    --card: #14201A;
+    --card-hover: #1A2A22;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-light: rgba(255, 255, 255, 0.16);
+    --line-emerald: rgba(16, 185, 129, 0.24);
+    --accent: #10B981;
+    --accent-glow: rgba(16, 185, 129, 0.35);
+    --accent-warm: #F59E0B;
+    --seal-red: #D92D20;
+    --white: #FFFAF2;
+    --cream: #F3EFE6;
+    --muted: #94A3B8;
+    --muted-dark: #64748B;
+    
+    --font-serif: "Playfair Display", "Times New Roman", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    
+    --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 14px;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-void);
+    color: var(--white);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+    position: relative;
+    background-color: var(--bg-void);
+  }
+
+  /* Mia Kwan Subtle Dot Texture */
+  .dot-matrix-bg {
+    background-image: radial-gradient(rgba(16, 185, 129, 0.09) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    background: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Typography Utilities */
+  .font-serif { font-family: var(--font-serif); }
+  .font-mono { font-family: var(--font-mono); }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section-tag::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 4.2vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+  }
+
+  .section-subtitle {
+    font-size: clamp(15px, 1.6vw, 18px);
+    color: var(--muted);
+    max-width: 720px;
+    line-height: 1.65;
+    margin-bottom: 40px;
+  }
+
+  .section-pad {
+    padding: 100px 0;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 26px;
+    background: var(--accent);
+    color: #040806;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    border: 1px solid var(--accent);
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.25);
+  }
+  .btn-primary:hover {
+    background: #0ea372;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(16, 185, 129, 0.45);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 26px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-light);
+    backdrop-filter: blur(8px);
+    transition: var(--transition);
+  }
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline-emerald {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: rgba(16, 185, 129, 0.08);
+    color: var(--accent);
+    border: 1px solid var(--line-emerald);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+  }
+  .btn-outline-emerald:hover {
+    background: var(--accent);
+    color: #040806;
+    transform: translateY(-2px);
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
+  }
+
+  /* Sanskrit Spiritual Seal Stamp */
+  .seal-stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--seal-red);
+    color: #FFFFFF;
+    font-family: var(--font-serif);
+    font-weight: 800;
+    font-size: 16px;
+    border-radius: 4px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 2px 8px rgba(217, 45, 32, 0.45);
+    user-select: none;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  /* Urgency Status Bar */
+  .urgency-bar {
+    background: #08110D;
+    border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+    padding: 8px 16px;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    z-index: 60;
+  }
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent);
+    animation: radarPulse 1.8s infinite;
+  }
+  @keyframes radarPulse {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 12px var(--accent); }
+    100% { transform: scale(0.9); opacity: 0.6; }
+  }
+
+  /* Main Navigation Bar */
+  .site-header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background: rgba(6, 10, 8, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    z-index: 50;
+    transition: var(--transition);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 74px;
+  }
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--white);
+  }
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    display: block;
+    margin-top: -2px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: var(--transition);
+    position: relative;
+    padding: 6px 0;
+  }
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--white);
+  }
+  .nav-links a.active::after,
+  .nav-links a:hover::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  .nav-action {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 38px;
+    height: 38px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+  .mobile-menu-btn span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--white);
+    transition: var(--transition);
+  }
+
+  /* Mobile Drawer */
+  .mobile-drawer {
+    display: none;
+    position: fixed;
+    top: 74px;
+    left: 0;
+    width: 100%;
+    background: rgba(10, 16, 13, 0.98);
+    border-bottom: 1px solid var(--line-emerald);
+    padding: 24px;
+    z-index: 49;
+    flex-direction: column;
+    gap: 18px;
+    backdrop-filter: blur(20px);
+  }
+  .mobile-drawer.active {
+    display: flex;
+  }
+  .mobile-drawer a {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  /* =====================================================================
+     1. HERO SECTION (MIA KWAN SPLIT-SCREEN REPLICATION)
+     ===================================================================== */
+  .hero-section {
+    position: relative;
+    min-height: calc(100vh - 110px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 60px 0 80px;
+  }
+
+  /* Giant Watermark Serif Letters Visible Behind */
+  .hero-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-serif);
+    font-size: clamp(80px, 15vw, 240px);
+    font-weight: 900;
+    color: rgba(16, 185, 129, 0.035);
+    letter-spacing: 0.18em;
+    pointer-events: none;
+    white-space: nowrap;
+    user-select: none;
+    z-index: 1;
+    text-shadow: 0 0 60px rgba(16, 185, 129, 0.06);
+  }
+
+  #starfieldCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .hero-split-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1.15fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    z-index: 3;
+    width: 100%;
+  }
+
+  /* Left Side: Overlaid Translucent Card Panel (Dark Emerald adaptation of Mia Kwan's cream card) */
+  .hero-card-panel {
+    background: rgba(14, 22, 18, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line-emerald);
+    border-radius: var(--radius-md);
+    padding: clamp(32px, 4vw, 48px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    position: relative;
+  }
+  .hero-card-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--accent);
+    border-top-left-radius: var(--radius-md);
+    border-bottom-left-radius: var(--radius-md);
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  .hero-card-heading {
+    font-family: var(--font-serif);
+    font-size: clamp(34px, 4vw, 50px);
+    font-weight: 700;
+    line-height: 1.14;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+    white-space: pre-line;
+  }
+
+  .hero-card-desc {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 1.6px;
+    line-height: 1.7;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  /* Metadata Table: Labels LEFT, Values RIGHT */
+  .meta-table {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+    margin-bottom: 32px;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+  }
+  .meta-key {
+    color: var(--muted-dark);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .meta-val {
+    color: var(--white);
+    letter-spacing: 1px;
+    font-weight: 700;
+    text-align: right;
+  }
+  .meta-val.highlight {
+    color: var(--accent);
+  }
+
+  .hero-buttons-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* Right Side: Massive Hero Image */
+  .hero-visual-frame {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--line-light);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), 0 0 40px rgba(16, 185, 129, 0.15);
+    background: var(--surface);
+    aspect-ratio: 4 / 3;
+    max-height: 600px;
+    cursor: pointer;
+  }
+  .hero-visual-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hero-visual-frame:hover img {
+    transform: scale(1.04);
+  }
+  .hero-badge-overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(6, 10, 8, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--line-emerald);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-zoom-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(6, 10, 8, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--line-light);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    opacity: 0.9;
+    transition: var(--transition);
+  }
+  .hero-visual-frame:hover .hero-zoom-badge {
+    background: var(--accent);
+    color: #040806;
+    border-color: var(--accent);
+  }
+
+  /* Reel watch pill */
+  .btn-reel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid var(--line-emerald);
+    transition: var(--transition);
+  }
+  .btn-reel:hover {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--white);
+  }
+
+  /* =====================================================================
+     2. PROJECTS SECTION HEADER (MIA KWAN STYLE + DEVANAGARI SUBTITLE)
+     ===================================================================== */
+  .projects-section {
+    position: relative;
+    padding: 100px 0 60px;
+    background: #060A08;
+    border-top: 1px solid var(--line);
+  }
+
+  .projects-header-block {
+    margin-bottom: 54px;
+    position: relative;
+  }
+  .projects-header-top {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 4px;
+  }
+  .projects-title {
+    font-family: var(--font-serif);
+    font-size: clamp(38px, 5.5vw, 68px);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+  /* Japanese プロジェクト replica in Devanagari Sanskrit */
+  .projects-devanagari-sub {
+    font-family: var(--font-serif);
+    font-size: clamp(20px, 2.5vw, 32px);
+    color: var(--accent);
+    letter-spacing: 2px;
+    font-weight: 400;
+    opacity: 0.9;
+  }
+
+  .projects-subheading {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(18px, 2.2vw, 24px);
+    color: var(--cream);
+    margin-bottom: 16px;
+    letter-spacing: 0.2px;
+  }
+  .projects-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 760px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .projects-controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filter-btn {
+    padding: 7px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    transition: var(--transition);
+  }
+  .filter-btn:hover {
+    color: var(--white);
+    border-color: var(--line-light);
+  }
+  .filter-btn.active {
+    background: var(--accent);
+    color: #040806;
+    font-weight: 700;
+    border-color: var(--accent);
+    box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+  }
+
+  .live-counter-box {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--surface);
+    padding: 6px 16px;
+    border: 1px solid var(--line-emerald);
+    border-radius: var(--radius-sm);
+  }
+  .live-counter-box .current-digit {
+    color: var(--accent);
+    font-size: 20px;
+  }
+  .live-counter-box .divider {
+    color: var(--muted-dark);
+    margin: 0 2px;
+  }
+  .live-counter-box .total-digit {
+    color: var(--muted);
+  }
+
+  /* =====================================================================
+     3. PROJECT CARDS (THE MAIN CONTENT: 8 SPLIT-SCREEN ROWS + THUMB STRIP)
+     ===================================================================== */
+  .portfolio-layout {
+    display: flex;
+    gap: 32px;
+    position: relative;
+    align-items: flex-start;
+  }
+
+  .portfolio-feed {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+  }
+
+  /* Project Card: Full-width Split Screen Row */
+  .project-row {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    scroll-margin-top: 110px;
+  }
+  .project-row:hover,
+  .project-row.is-active {
+    border-color: var(--line-emerald);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(16, 185, 129, 0.08);
+  }
+
+  /* Left Half: Large Photograph */
+  .project-media-col {
+    position: relative;
+    background: #030604;
+    overflow: hidden;
+    cursor: pointer;
+    min-height: 480px;
+  }
+  .project-media-col img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+  }
+  .project-row:hover .project-media-col img {
+    transform: scale(1.05);
+  }
+  .project-media-tag {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    background: rgba(6, 10, 8, 0.82);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--line-emerald);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    z-index: 2;
+  }
+  .project-media-zoom {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    background: rgba(6, 10, 8, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--line-light);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    opacity: 0.85;
+    transition: var(--transition);
+    z-index: 2;
+  }
+  .project-row:hover .project-media-zoom {
+    opacity: 1;
+    background: var(--accent);
+    color: #040806;
+    border-color: var(--accent);
+  }
+
+  /* Right Half: Details & Metadata Table */
+  .project-info-col {
+    padding: clamp(28px, 3.5vw, 44px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--card);
+    border-left: 1px solid var(--line);
+  }
+
+  .project-top-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .project-index-num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .project-category-pill {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+  }
+
+  .project-title {
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 2.8vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--white);
+    letter-spacing: -0.3px;
+    margin-bottom: 14px;
+  }
+
+  .project-desc {
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.68;
+    margin-bottom: 24px;
+  }
+
+  /* Project Spec Table */
+  .project-spec-table {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+    margin-bottom: 26px;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .spec-key {
+    color: var(--muted-dark);
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .spec-val {
+    color: var(--white);
+    letter-spacing: 0.8px;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .project-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding-top: 12px;
+  }
+
+  .wiki-link {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+  }
+  .wiki-link:hover {
+    color: var(--accent);
+  }
+
+  /* RIGHT EDGE: Vertical Thumbnail Strip (Mia Kwan Exact Pattern) */
+  .thumbnail-rail {
+    position: sticky;
+    top: 96px;
+    width: 72px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: rgba(14, 22, 18, 0.75);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line-emerald);
+    border-radius: var(--radius-md);
+    padding: 12px 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    z-index: 40;
+  }
+  .thumb-item {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    transition: var(--transition);
+    opacity: 0.55;
+    background: #000;
+  }
+  .thumb-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(40%);
+    transition: var(--transition);
+  }
+  .thumb-item .thumb-idx {
+    position: absolute;
+    bottom: 2px;
+    right: 3px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 800;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 1px 3px;
+    border-radius: 2px;
+    line-height: 1;
+  }
+  .thumb-item:hover {
+    opacity: 0.9;
+    transform: scale(1.08);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+  .thumb-item.active {
+    opacity: 1;
+    border-color: var(--accent);
+    box-shadow: 0 0 14px var(--accent);
+    transform: scale(1.12);
+  }
+  .thumb-item.active img {
+    filter: grayscale(0%);
+  }
+  /* Tooltip on thumbnail */
+  .thumb-item::after {
+    content: attr(data-title);
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #0B1410;
+    border: 1px solid var(--line-emerald);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .thumb-item:hover::after {
+    opacity: 1;
+    transform: translateY(-50%) translateX(-4px);
+  }
+
+  /* =====================================================================
+     4. TREK CUSTOMIZER & COST CALCULATOR
+     ===================================================================== */
+  .calc-wrapper {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 36px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: clamp(24px, 3.5vw, 44px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  }
+  .calc-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .calc-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .calc-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--white);
+    font-weight: 600;
+  }
+  .calc-select, .calc-input {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--card);
+    border: 1px solid var(--line-light);
+    border-radius: var(--radius-sm);
+    color: var(--white);
+    font-size: 14px;
+    font-family: var(--font-sans);
+    outline: none;
+    transition: var(--transition);
+  }
+  .calc-select:focus, .calc-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 14px var(--accent-glow);
+  }
+  .range-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    background: #1A2820;
+    border-radius: 4px;
+    outline: none;
+    margin: 8px 0;
+  }
+  .range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    box-shadow: 0 0 12px var(--accent);
+    border: 2px solid #040806;
+    transition: transform 0.2s ease;
+  }
+  .range-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  .calc-receipt {
+    background: var(--card);
+    border: 1px solid var(--line-emerald);
+    border-radius: var(--radius-md);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .receipt-total {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 2px dashed var(--line-emerald);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .receipt-price {
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .squad-discount-alert {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+    display: none;
+    text-align: center;
+  }
+
+  /* =====================================================================
+     5. PERSPECTIVE TRANSFORMATION SLIDER
+     ===================================================================== */
+  .ba-wrapper {
+    position: relative;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .ba-slider-container {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line-light);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+  .ba-side {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 40px;
+  }
+  .ba-before {
+    background: linear-gradient(135deg, #18191C 0%, #0F1012 100%);
+    color: #94A3B8;
+    z-index: 1;
+  }
+  .ba-after {
+    background: linear-gradient(135deg, #092317 0%, #05140D 100%);
+    color: #FFFAF2;
+    z-index: 2;
+    clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+  }
+  .ba-card-content {
+    max-width: 440px;
+  }
+  .ba-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .ba-before .ba-badge {
+    background: rgba(255, 255, 255, 0.08);
+    color: #CBD5E1;
+  }
+  .ba-after .ba-badge {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--accent);
+    border: 1px solid var(--line-emerald);
+  }
+  .ba-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    background: var(--accent);
+    z-index: 3;
+    pointer-events: none;
+    box-shadow: 0 0 16px var(--accent);
+  }
+  .ba-handle::after {
+    content: "↔";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #040806;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 16px;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.8);
+  }
+  .ba-input-range {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    z-index: 4;
+    cursor: ew-resize;
+  }
+
+  /* =====================================================================
+     6. REVIEWS & GUARANTEE
+     ===================================================================== */
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+  }
+  .review-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+  }
+  .review-card:hover {
+    border-color: var(--line-emerald);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  }
+  .review-stars {
+    color: #F59E0B;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+  }
+  .review-text {
+    font-size: 14.5px;
+    color: #CBD5E1;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .reviewer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #14281E;
+    color: var(--accent);
+    border: 1px solid var(--line-emerald);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  /* FAQ Accordion */
+  .faq-container {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+  .faq-item[open] {
+    border-color: var(--line-emerald);
+  }
+  .faq-item summary {
+    padding: 18px 24px;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item summary::after {
+    content: "+";
+    font-family: var(--font-mono);
+    font-size: 20px;
+    color: var(--accent);
+    transition: transform 0.2s ease;
+  }
+  .faq-item[open] summary::after {
+    content: "−";
+  }
+  .faq-content {
+    padding: 0 24px 22px;
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.7;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .guarantee-box {
+    margin-top: 48px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(6, 10, 8, 0.6) 100%);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: 32px;
+    text-align: center;
+  }
+
+  /* =====================================================================
+     7. CONTACT / INSTANT WHATSAPP BRIDGE
+     ===================================================================== */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .inquiry-card {
+    background: var(--surface);
+    border: 1px solid var(--line-emerald);
+    border-radius: var(--radius-md);
+    padding: clamp(28px, 4vw, 44px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .form-group label {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .form-input {
+    padding: 13px 16px;
+    background: var(--card);
+    border: 1px solid var(--line-light);
+    border-radius: var(--radius-sm);
+    color: var(--white);
+    font-size: 14px;
+    outline: none;
+    transition: var(--transition);
+  }
+  .form-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+
+  /* =====================================================================
+     8. FOOTER (MIA KWAN EXACT SPECIFICATIONS)
+     ===================================================================== */
+  .site-footer {
+    background: #040705;
+    border-top: 1px solid var(--line);
+    padding: 70px 0 40px;
+    position: relative;
+    z-index: 10;
+  }
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .footer-brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .footer-logo-unit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .footer-logo-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 1.5px;
+  }
+
+  .footer-links-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+  }
+  .footer-sitemap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    color: var(--white);
+    font-weight: 600;
+  }
+  .footer-sitemap a:hover {
+    color: var(--accent);
+  }
+  .footer-policies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: var(--muted);
+  }
+  .footer-policies a:hover {
+    color: var(--white);
+  }
+  .footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .footer-socials a:hover {
+    color: var(--white);
+    text-shadow: 0 0 10px var(--accent);
+  }
+
+  .footer-bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted-dark);
+  }
+
+  /* =====================================================================
+     9. LIGHTBOX & VIDEO MODALS
+     ===================================================================== */
+  #lightboxModal, #videoModal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(4, 7, 5, 0.94);
+    backdrop-filter: blur(14px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  #lightboxModal.open, #videoModal.open {
+    display: flex;
+  }
+  .lightbox-box {
+    position: relative;
+    max-width: 1080px;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--line-emerald);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9);
+  }
+  .lightbox-img-area {
+    width: 100%;
+    max-height: 70vh;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lightbox-img-area img {
+    max-width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+  }
+  .lightbox-meta {
+    padding: 20px 24px;
+    background: var(--card);
+    border-top: 1px solid var(--line);
+  }
+  .modal-close-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 38px;
+    height: 38px;
+    background: rgba(6, 10, 8, 0.85);
+    border: 1px solid var(--line-light);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 10;
+    transition: var(--transition);
+  }
+  .modal-close-btn:hover {
+    background: var(--seal-red);
+    border-color: var(--seal-red);
+  }
+
+  .video-dialog {
+    position: relative;
+    max-width: 960px;
+    width: 100%;
+    background: #000;
+    border: 1px solid var(--line-emerald);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9);
+  }
+  .video-dialog video {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 80vh;
+  }
+
+  /* =====================================================================
+     RESPONSIVE BREAKPOINTS (Mobile First Principles)
+     ===================================================================== */
+  @media (max-width: 1100px) {
+    .hero-split-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .hero-visual-frame {
+      max-height: 480px;
+    }
+    .calc-wrapper {
+      grid-template-columns: 1fr;
+    }
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 991px) {
+    .nav-links, .nav-action .btn-primary {
+      display: none;
+    }
+    .mobile-menu-btn {
+      display: flex;
+    }
+
+    .portfolio-layout {
+      flex-direction: column;
+    }
+    .thumbnail-rail {
+      position: sticky;
+      top: 74px;
+      width: 100%;
+      flex-direction: row;
+      overflow-x: auto;
+      padding: 10px 14px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 24px;
+    }
+    .thumbnail-rail::-webkit-scrollbar {
+      display: none;
+    }
+    .thumb-item::after {
+      display: none;
+    }
+
+    .project-row {
+      grid-template-columns: 1fr;
+    }
+    .project-media-col {
+      min-height: 320px;
+      max-height: 400px;
+    }
+    .project-info-col {
+      border-left: none;
+      border-top: 1px solid var(--line);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .section-pad {
+      padding: 60px 0;
+    }
+    .hero-card-panel {
+      padding: 24px 20px;
+    }
+    .hero-buttons-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .hero-buttons-row .btn-primary,
+    .hero-buttons-row .btn-secondary {
+      justify-content: center;
+      width: 100%;
+    }
+    .footer-links-row {
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+</style>
+</head>
+<body class="dot-matrix-bg">
+
+  <!-- Status / Urgency Bar -->
+  <div class="urgency-bar">
+    <span class="pulse-dot"></span>
+    <span>WEEKEND DEPARTURES CLOSING • STRICT 10-EXPLORER GROUP CAP • DOORSTEP TRANSPORT FROM MUMBAI & PUNE</span>
+  </div>
+
+  <!-- Header / Nav -->
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <div class="brand-group">
+        <a href="#hero" style="display:flex; align-items:center; gap:12px;">
+          <div class="seal-stamp" title="Kaivalya Sacred Seal">कै</div>
+          <div>
+            <span class="brand-title">KAIVALYA</span>
+            <span class="brand-sub">MUMBAI • SAHYADRI • PUNE</span>
+          </div>
+        </a>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#projects" class="active">Spots (08)</a></li>
+          <li><a href="#about">Philosophy</a></li>
+          <li><a href="#perspective">Perspective</a></li>
+          <li><a href="#calculator">Customizer</a></li>
+          <li><a href="#reviews">Reports</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-action">
+        <button class="btn-reel" onclick="openVideoModal()" title="Watch ambient trail footage">
+          <span>▶ Reel (0:45)</span>
+        </button>
+        <a href="#calculator" class="btn-primary">Book Trek</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#projects" onclick="toggleMobileMenu()">Spots (08 Wikipedia Summits)</a>
+    <a href="#about" onclick="toggleMobileMenu()">Philosophy & Ethical Cap</a>
+    <a href="#perspective" onclick="toggleMobileMenu()">Perspective Shift Visualizer</a>
+    <a href="#calculator" onclick="toggleMobileMenu()">Trek Cost Estimator</a>
+    <a href="#reviews" onclick="toggleMobileMenu()">Field Reports</a>
+    <a href="#faq" onclick="toggleMobileMenu()">Frequently Clarified Inquiries</a>
+    <a href="#contact" onclick="toggleMobileMenu()">Direct WhatsApp Dispatch</a>
+    <div style="margin-top: 10px; display:flex; gap:10px;">
+      <button class="btn-primary" style="flex:1; justify-content:center;" onclick="openVideoModal()">Watch 4K Reel</button>
+      <a href="https://api.whatsapp.com/send?phone=917410123901" target="_blank" rel="noopener" class="btn-secondary" style="flex:1; justify-content:center;">WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       1. HERO SECTION (MIA KWAN EXACT SPLIT-SCREEN REPLICATION)
+       ===================================================================== -->
+  <section class="hero-section" id="hero">
+    <!-- Giant Watermark Serif Letters -->
+    <div class="hero-watermark">KAIVALYA</div>
+    <canvas id="starfieldCanvas"></canvas>
+
+    <div class="wrap">
+      <div class="hero-split-grid">
+
+        <!-- Left Side: Overlaid Translucent Card Panel -->
+        <div class="hero-card-panel">
+          <div class="section-tag">EXPEDITION ARCHIVE // MUMBAI — PUNE CORRIDOR</div>
+          <h1 class="hero-card-heading">Discovering Sacred Peaks.
+Framing Wilderness.</h1>
+          <p class="hero-card-desc">
+            EDITORIAL MOUNTAINEERING ACROSS 8 SACRED SAHYADRI FORMATIONS. STRICT 10-EXPLORER BATCHES. ZERO COMMERCIAL CROWDS. COMPLETE MENTAL RESET.
+          </p>
+
+          <!-- Metadata Table: Labels LEFT, Values RIGHT -->
+          <div class="meta-table">
+            <div class="meta-row">
+              <span class="meta-key">LOCATION</span>
+              <span class="meta-val">MUMBAI — PUNE CORRIDOR</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">REACH</span>
+              <span class="meta-val">WESTERN GHATS</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">SERVICE</span>
+              <span class="meta-val highlight">GUIDED EXPEDITIONS &amp; CAMPS</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">EXPERIENCE</span>
+              <span class="meta-val">8 WIKIPEDIA-DOCUMENTED SUMMITS</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="hero-buttons-row">
+            <a href="#projects" class="btn-primary">Explore Spots ↓</a>
+            <a href="#calculator" class="btn-secondary">Book Trek →</a>
+            <button class="btn-reel" onclick="openVideoModal()" style="margin-left:auto;">
+              <span>▶ Watch 4K Reel</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Side: Massive Hero Image -->
+        <div class="hero-visual-frame" onclick="openLightbox('assets/images/hero-starry-mountain.jpg', 'Starry Mountain Celestial Skyscape', '19°00′N 73°30′E // Western Ghats High Ridge // Elevation 1,400M // Bortle Class 3 Night Sky')">
+          <img src="assets/images/hero-starry-mountain.jpg" alt="Sahyadri Celestial Starry Mountain Horizon" loading="eager">
+          <div class="hero-badge-overlay">
+            <span class="pulse-dot"></span>
+            <span>19°00'N 73°30'E // BORTLE CLASS 3 SKYSCAPE</span>
+          </div>
+          <div class="hero-zoom-badge">🔍 VIEW HIGH-RES (4K)</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy / Context Strip -->
+  <section class="section-pad" id="about" style="background:#090F0C; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:60px 0;">
+    <div class="wrap">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:32px;">
+        <div>
+          <span class="section-tag">STRICT 10-PERSON CAP</span>
+          <h3 class="font-serif" style="font-size:22px; margin-bottom:10px; color:var(--white);">Zero Commercial Crowds</h3>
+          <p style="font-size:14px; color:var(--muted); line-height:1.6;">
+            We strictly limit every ascent to 10 explorers. No Bluetooth speakers, no drunken frat parties, no litter. Just primeval stillness and deep conversation.
+          </p>
+        </div>
+        <div>
+          <span class="section-tag">DOORSTEP EXPEDITION LOGISTICS</span>
+          <h3 class="font-serif" style="font-size:22px; margin-bottom:10px; color:var(--white);">Mumbai &amp; Pune Hubs</h3>
+          <p style="font-size:14px; color:var(--muted); line-height:1.6;">
+            Comfortable shared private transport pickup directly from Pune (Swargate, Wakad, Hinjewadi) and Mumbai (Dadar, Vashi, Thane). Zero driving stress.
+          </p>
+        </div>
+        <div>
+          <span class="section-tag">AUTHENTIC VILLAGE HEARTH</span>
+          <h3 class="font-serif" style="font-size:22px; margin-bottom:10px; color:var(--white);">Steaming Rural Feasts</h3>
+          <p style="font-size:14px; color:var(--muted); line-height:1.6;">
+            Fresh woodfire-cooked meals prepared by local base village families: hot rustic Pithla, hand-patted Bhakris, Thecha, and ginger tea in clay kulhads.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2 & 3. PROJECTS SECTION (8 WIKIPEDIA SPOTS IN MIA KWAN TEMPLATE)
+       ===================================================================== -->
+  <section class="projects-section" id="projects">
+    <div class="wrap">
+
+      <!-- Header: Title "Projects", Subtitle "अन्वेषण" (Exploration) -->
+      <div class="projects-header-block">
+        <div class="projects-header-top">
+          <h2 class="projects-title">Projects</h2>
+          <span class="projects-devanagari-sub">अन्वेषण</span>
+        </div>
+        <p class="projects-subheading">Discovering Wilderness, One Summit at a Time</p>
+        <p class="projects-desc">
+          An editorial compilation of eight sacred geological landmarks along the Western Ghats corridor. Meticulously documented with authentic Wikipedia telemetry, GPS coordinates, elevation, and historical significance.
+        </p>
+        <div style="margin-bottom: 28px;">
+          <a href="#spot-1" class="btn-primary">Explore Projects ↓</a>
+        </div>
+
+        <!-- Controls: Category Filter + Live Spot Counter -->
+        <div class="projects-controls-bar">
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">All Spots (08)</button>
+            <button class="filter-btn" data-filter="summit">High Summits</button>
+            <button class="filter-btn" data-filter="bastion">Ancient Bastions</button>
+            <button class="filter-btn" data-filter="rainforest">Forest &amp; Waterfalls</button>
+            <button class="filter-btn" data-filter="celestial">Starlight Skyscapes</button>
+          </div>
+
+          <div class="live-counter-box" id="spotCounter">
+            <span class="current-digit" id="currentSpotDigit">01</span>
+            <span class="divider">/</span>
+            <span class="total-digit">08</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Portfolio Layout: 8 Full-Width Split-Screen Cards + Right Thumbnail Rail -->
+      <div class="portfolio-layout">
+
+        <!-- Feed of 8 Full-Width Split-Screen Spot Cards -->
+        <div class="portfolio-feed" id="portfolioFeed">
+
+          <!-- SPOT 1: Harishchandragad — Konkan Kada -->
+          <article class="project-row" id="spot-1" data-spot="1" data-category="summit">
+            <div class="project-media-col" onclick="openLightbox('assets/images/harishchandragad-konkan-kada.jpg', 'Harishchandragad — Konkan Kada', '19°23′18″N 73°46′33″E // Elevation: 1,424M // Ahmednagar District // Vertical 500M drop into Konkan clouds')">
+              <img src="assets/images/harishchandragad-konkan-kada.jpg" alt="Harishchandragad Konkan Kada" loading="lazy">
+              <span class="project-media-tag">SPOT 01 // HIGH SUMMIT</span>
+              <span class="project-media-zoom">🔍 VIEW 4K</span>
+            </div>
+            <div class="project-info-col">
+              <div>
+                <div class="project-top-meta">
+                  <span class="project-index-num">01 / 08</span>
+                  <span class="project-category-pill">HIGH SUMMIT</span>
+                </div>
+                <h3 class="project-title">Harishchandragad — Konkan Kada</h3>
+                <p class="project-desc">
+                  Standing at the edge of the Konkan Kada cliff face — a vertical overhang dropping 500 meters into the Konkan valley. At sunrise, clouds fill the valley floor creating a sea of white below your feet.
+                </p>
+
+                <!-- Metadata Table (Mia Kwan Monospace Spec Layout) -->
+                <div class="project-spec-table">
+                  <div class="spec-row">
+                    <span class="spec-key">COORDINATES</span>
+                    <span class="spec-val">19°23'18"N 73°46'33"E</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">ELEVATION</span>
+                    <span class="spec-val">1,424M (4,672 FT)</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">CATEGORY</span>
+                    <span class="spec-val">HIGH SUMMIT</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">BEST SEASON</span>
+                    <span class="spec-val">OCT — FEB</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">DIFFICULTY</span>
+                    <span class="spec-val" style="color:var(--accent-warm);">CHALLENGING</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-actions-row">
+                <button class="btn-outline-emerald" onclick="openLightbox('assets/images/harishchandragad-konkan-kada.jpg', 'Harishchandragad — Konkan Kada', '19°23′18″N 73°46′33″E // Elevation: 1,424M')">View Spot</button>
+                <button class="btn-primary" onclick="selectTrailFromSpot('Harishchandragad & Konkan Kada Summit')">Book Trek</button>
+                <a href="https://en.wikipedia.org/wiki/Harishchandragad" target="_blank" rel="noopener" class="wiki-link">Wikipedia ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- SPOT 2: Rajmachi Twin Forts -->
+          <article class="project-row" id="spot-2" data-spot="2" data-category="bastion">
+            <div class="project-media-col" onclick="openLightbox('assets/images/rajmachi-starlight-skyscape.jpg', 'Rajmachi Twin Forts', '18°49′33″N 73°23′44″E // Elevation: 826M // Lonavala Region // Shrivardhan & Manaranjan Citadels')">
+              <img src="assets/images/rajmachi-starlight-skyscape.jpg" alt="Rajmachi Twin Forts Starlight" loading="lazy">
+              <span class="project-media-tag">SPOT 02 // STARLIGHT BASTION</span>
+              <span class="project-media-zoom">🔍 VIEW 4K</span>
+            </div>
+            <div class="project-info-col">
+              <div>
+                <div class="project-top-meta">
+                  <span class="project-index-num">02 / 08</span>
+                  <span class="project-category-pill">STARLIGHT BASTION</span>
+                </div>
+                <h3 class="project-title">Rajmachi Twin Forts</h3>
+                <p class="project-desc">
+                  Twin fortified citadels overlooking the Ulhas river valley. Ancient stone ramparts under an unfiltered Milky Way sky. Bortle Class 3 night sky quality.
+                </p>
+
+                <div class="project-spec-table">
+                  <div class="spec-row">
+                    <span class="spec-key">COORDINATES</span>
+                    <span class="spec-val">18°49'33"N 73°23'44"E</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">ELEVATION</span>
+                    <span class="spec-val">826M (2,710 FT)</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">CATEGORY</span>
+                    <span class="spec-val">STARLIGHT BASTION</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">BEST SEASON</span>
+                    <span class="spec-val">YEAR-ROUND (MONSOON/WINTER)</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">DIFFICULTY</span>
+                    <span class="spec-val" style="color:var(--accent);">BEGINNER</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-actions-row">
+                <button class="btn-outline-emerald" onclick="openLightbox('assets/images/rajmachi-starlight-skyscape.jpg', 'Rajmachi Twin Forts', '18°49′33″N 73°23′44″E // Elevation: 826M')">View Spot</button>
+                <button class="btn-primary" onclick="selectTrailFromSpot('Rajmachi Starlight Camp & Milky Way Bivouac')">Book Trek</button>
+                <a href="https://en.wikipedia.org/wiki/Rajmachi" target="_blank" rel="noopener" class="wiki-link">Wikipedia ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- SPOT 3: Kalsubai Peak -->
+          <article class="project-row" id="spot-3" data-spot="3" data-category="summit">
+            <div class="project-media-col" onclick="openLightbox('assets/images/kalsubai-dawn-summit.jpg', 'Kalsubai Peak Dawn', '19°35′56″N 73°43′19″E // Elevation: 1,646M // Highest Peak in Maharashtra // Bhandardara Region')">
+              <img src="assets/images/kalsubai-dawn-summit.jpg" alt="Kalsubai Peak Dawn Summit" loading="lazy">
+              <span class="project-media-tag">SPOT 03 // SUPREME SUMMIT</span>
+              <span class="project-media-zoom">🔍 VIEW 4K</span>
+            </div>
+            <div class="project-info-col">
+              <div>
+                <div class="project-top-meta">
+                  <span class="project-index-num">03 / 08</span>
+                  <span class="project-category-pill">SUPREME SUMMIT</span>
+                </div>
+                <h3 class="project-title">Kalsubai Peak</h3>
+                <p class="project-desc">
+                  Maharashtra's highest point. Iron ladder staircases under starlight lead to a temple at the summit where sunrise illuminates a rolling ocean of clouds below.
+                </p>
+
+                <div class="project-spec-table">
+                  <div class="spec-row">
+                    <span class="spec-key">COORDINATES</span>
+                    <span class="spec-val">19°35'56"N 73°43'19"E</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">ELEVATION</span>
+                    <span class="spec-val">1,646M (5,400 FT)</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">CATEGORY</span>
+                    <span class="spec-val">SUPREME SUMMIT</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">BEST SEASON</span>
+                    <span class="spec-val">OCT — MAR</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">DIFFICULTY</span>
+                    <span class="spec-val" style="color:var(--accent-warm);">CHALLENGING</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-actions-row">
+                <button class="btn-outline-emerald" onclick="openLightbox('assets/images/kalsubai-dawn-summit.jpg', 'Kalsubai Peak', '19°35′56″N 73°43′19″E // Elevation: 1,646M')">View Spot</button>
+                <button class="btn-primary" onclick="selectTrailFromSpot('Kalsubai Highest Peak Sunrise Ascent')">Book Trek</button>
+                <a href="https://en.wikipedia.org/wiki/Kalsubai" target="_blank" rel="noopener" class="wiki-link">Wikipedia ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- SPOT 4: Andharban Dark Forest -->
+          <article class="project-row" id="spot-4" data-spot="4" data-category="rainforest">
+            <div class="project-media-col" onclick="openLightbox('assets/images/andharban-misty-forest.jpg', 'Andharban Dark Forest', '18°27′N 73°26′E // Elevation: 680M // Tamhini Ghat Rainforest // Dense moss canopy descent')">
+              <img src="assets/images/andharban-misty-forest.jpg" alt="Andharban Misty Forest" loading="lazy">
+              <span class="project-media-tag">SPOT 04 // RAINFOREST DESCENT</span>
+              <span class="project-media-zoom">🔍 VIEW 4K</span>
+            </div>
+            <div class="project-info-col">
+              <div>
+                <div class="project-top-meta">
+                  <span class="project-index-num">04 / 08</span>
+                  <span class="project-category-pill">RAINFOREST DESCENT</span>
+                </div>
+                <h3 class="project-title">Andharban Dark Forest</h3>
+                <p class="project-desc">
+                  13 kilometers down through an ancient misty forest where sunlight rarely touches the moss floor. Centuries-old trees, zero phone signal, complete sensory reset.
+                </p>
+
+                <div class="project-spec-table">
+                  <div class="spec-row">
+                    <span class="spec-key">COORDINATES</span>
+                    <span class="spec-val">18°27'N 73°26'E</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">ELEVATION</span>
+                    <span class="spec-val">680M (2,230 FT)</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">CATEGORY</span>
+                    <span class="spec-val">RAINFOREST DESCENT</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">BEST SEASON</span>
+                    <span class="spec-val">JUN — NOV</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">DIFFICULTY</span>
+                    <span class="spec-val" style="color:var(--accent);">MODERATE</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-actions-row">
+                <button class="btn-outline-emerald" onclick="openLightbox('assets/images/andharban-misty-forest.jpg', 'Andharban Dark Forest', '18°27′N 73°26′E // Elevation: 680M')">View Spot</button>
+                <button class="btn-primary" onclick="selectTrailFromSpot('Andharban Dark Forest & Devkund Plunge')">Book Trek</button>
+                <a href="https://en.wikipedia.org/wiki/Tamhini_Ghat" target="_blank" rel="noopener" class="wiki-link">Wikipedia ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- SPOT 5: Devkund Waterfall -->
+          <article class="project-row" id="spot-5" data-spot="5" data-category="rainforest">
+            <div class="project-media-col" onclick="openLightbox('assets/images/devkund-waterfall-plunge.jpg', 'Devkund Waterfall Plunge', '18°10′N 73°29′E // Elevation: 160M // Bhira Canyon // Turquoise natural volcanic pool')">
+              <img src="assets/images/devkund-waterfall-plunge.jpg" alt="Devkund Waterfall Plunge" loading="lazy">
+              <span class="project-media-tag">SPOT 05 // WATERFALL PLUNGE</span>
+              <span class="project-media-zoom">🔍 VIEW 4K</span>
+            </div>
+            <div class="project-info-col">
+              <div>
+                <div class="project-top-meta">
+                  <span class="project-index-num">05 / 08</span>
+                  <span class="project-category-pill">WATERFALL PLUNGE</span>
+                </div>
+                <h3 class="project-title">Devkund Waterfall</h3>
+                <p class="project-desc">
+                  A turquoise plunge pool at the base of a hidden vertical waterfall in a jungle canyon near Bhira. Crystal clear water surrounded by untouched forest.
+                </p>
+
+                <div class="project-spec-table">
+                  <div class="spec-row">
+                    <span class="spec-key">COORDINATES</span>
+                    <span class="spec-val">18°10'N 73°29'E</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">ELEVATION</span>
+                    <span class="spec-val">160M (525 FT)</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">CATEGORY</span>
+                    <span class="spec-val">WATERFALL PLUNGE</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">BEST SEASON</span>
+                    <span class="spec-val">JUL — JAN</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">DIFFICULTY</span>
+                    <span class="spec-val" style="color:var(--accent);">MODERATE</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-actions-row">
+                <button class="btn-outline-emerald" onclick="openLightbox('assets/images/devkund-waterfall-plunge.jpg', 'Devkund Waterfall', '18°10′N 73°29′E // Elevation: 160M')">View Spot</button>
+                <button class="btn-primary" onclick="selectTrailFromSpot('Andharban Dark Forest & Devkund Plunge')">Book Trek</button>
+                <a href="https://en.wikipedia.org/wiki/Devkund_Waterfall" target="_blank" rel="noopener" class="wiki-link">Wikipedia ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- SPOT 6: Lohagad Fort -->
+          <article class="project-row" id="spot-6" data-spot="6" data-category="bastion">
+            <div class="project-media-col" onclick="openLightbox('assets/images/lohagad-vinchu-kata.jpg', 'Lohagad Fort — Vinchu Kata', '18°42′N 73°28′E // Elevation: 1,033M // Malavli // Scorpion Tail Bastion // 2,000-year history')">
+              <img src="assets/images/lohagad-vinchu-kata.jpg" alt="Lohagad Fort Vinchu Kata" loading="lazy">
+              <span class="project-media-tag">SPOT 06 // ANCIENT BASTION</span>
+              <span class="project-media-zoom">🔍 VIEW 4K</span>
+            </div>
+            <div class="project-info-col">
+              <div>
+                <div class="project-top-meta">
+                  <span class="project-index-num">06 / 08</span>
+                  <span class="project-category-pill">ANCIENT BASTION</span>
+                </div>
+                <h3 class="project-title">Lohagad Fort</h3>
+                <p class="project-desc">
+                  The Iron Fort's famous Vinchu Kata (scorpion tail) ridge extending into monsoon clouds. 2000-year-old fortification with 360-degree views of the Sahyadri range.
+                </p>
+
+                <div class="project-spec-table">
+                  <div class="spec-row">
+                    <span class="spec-key">COORDINATES</span>
+                    <span class="spec-val">18°42'N 73°28'E</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">ELEVATION</span>
+                    <span class="spec-val">1,033M (3,389 FT)</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">CATEGORY</span>
+                    <span class="spec-val">ANCIENT BASTION</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">BEST SEASON</span>
+                    <span class="spec-val">JUL — FEB</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">DIFFICULTY</span>
+                    <span class="spec-val" style="color:var(--accent);">BEGINNER</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-actions-row">
+                <button class="btn-outline-emerald" onclick="openLightbox('assets/images/lohagad-vinchu-kata.jpg', 'Lohagad Fort', '18°42′N 73°28′E // Elevation: 1,033M')">View Spot</button>
+                <button class="btn-primary" onclick="selectTrailFromSpot('Lohagad Fort Vinchu Kata Ridge Walk')">Book Trek</button>
+                <a href="https://en.wikipedia.org/wiki/Lohagad" target="_blank" rel="noopener" class="wiki-link">Wikipedia ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- SPOT 7: Sinhagad Fort -->
+          <article class="project-row" id="spot-7" data-spot="7" data-category="bastion">
+            <div class="project-media-col" onclick="openLightbox('assets/images/sinhagad-lion-fort.jpg', 'Sinhagad Fort — The Lion Bastion', '18°21′52″N 73°45′20″E // Elevation: 1,312M // Pune Valley // Site of legendary Battle of Sinhagad')">
+              <img src="assets/images/sinhagad-lion-fort.jpg" alt="Sinhagad Fort Lion Bastion" loading="lazy">
+              <span class="project-media-tag">SPOT 07 // LEGENDARY BASTION</span>
+              <span class="project-media-zoom">🔍 VIEW 4K</span>
+            </div>
+            <div class="project-info-col">
+              <div>
+                <div class="project-top-meta">
+                  <span class="project-index-num">07 / 08</span>
+                  <span class="project-category-pill">LEGENDARY BASTION</span>
+                </div>
+                <h3 class="project-title">Sinhagad Fort</h3>
+                <p class="project-desc">
+                  The Lion Fort — site of the legendary Battle of Sinhagad. Dramatic gateway entrance framed by storm clouds, with panoramic views of Pune valley below.
+                </p>
+
+                <div class="project-spec-table">
+                  <div class="spec-row">
+                    <span class="spec-key">COORDINATES</span>
+                    <span class="spec-val">18°21'52"N 73°45'20"E</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">ELEVATION</span>
+                    <span class="spec-val">1,312M (4,304 FT)</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">CATEGORY</span>
+                    <span class="spec-val">LEGENDARY BASTION</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">BEST SEASON</span>
+                    <span class="spec-val">YEAR-ROUND</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">DIFFICULTY</span>
+                    <span class="spec-val" style="color:var(--accent);">BEGINNER</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-actions-row">
+                <button class="btn-outline-emerald" onclick="openLightbox('assets/images/sinhagad-lion-fort.jpg', 'Sinhagad Fort', '18°21′52″N 73°45′20″E // Elevation: 1,312M')">View Spot</button>
+                <button class="btn-primary" onclick="selectTrailFromSpot('Sinhagad Dawn Lion Fort Traverse')">Book Trek</button>
+                <a href="https://en.wikipedia.org/wiki/Sinhagad" target="_blank" rel="noopener" class="wiki-link">Wikipedia ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- SPOT 8: Starry Mountain Celestial -->
+          <article class="project-row" id="spot-8" data-spot="8" data-category="celestial">
+            <div class="project-media-col" onclick="openLightbox('assets/images/hero-starry-mountain.jpg', 'Starry Mountain Celestial Skyscape', '19°00′N 73°30′E // Elevation: 1,400M // Milky Way Arch // Bortle Class 3 Dark Sky')">
+              <img src="assets/images/hero-starry-mountain.jpg" alt="Starry Mountain Celestial Skyscape" loading="lazy">
+              <span class="project-media-tag">SPOT 08 // CELESTIAL SKYSCAPE</span>
+              <span class="project-media-zoom">🔍 VIEW 4K</span>
+            </div>
+            <div class="project-info-col">
+              <div>
+                <div class="project-top-meta">
+                  <span class="project-index-num">08 / 08</span>
+                  <span class="project-category-pill">CELESTIAL SKYSCAPE</span>
+                </div>
+                <h3 class="project-title">Starry Mountain Celestial</h3>
+                <p class="project-desc">
+                  The Sahyadri peaks under the Milky Way arch. An emerald horizon glow meets the cosmic tapestry above — where the ancient mountains touch the stars.
+                </p>
+
+                <div class="project-spec-table">
+                  <div class="spec-row">
+                    <span class="spec-key">COORDINATES</span>
+                    <span class="spec-val">19°00'N 73°30'E</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">ELEVATION</span>
+                    <span class="spec-val">1,400M (4,593 FT)</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">CATEGORY</span>
+                    <span class="spec-val">CELESTIAL SKYSCAPE</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">BEST SEASON</span>
+                    <span class="spec-val">NOV — MAY</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">DIFFICULTY</span>
+                    <span class="spec-val" style="color:var(--accent);">MODERATE</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-actions-row">
+                <button class="btn-outline-emerald" onclick="openLightbox('assets/images/hero-starry-mountain.jpg', 'Starry Mountain Celestial', '19°00′N 73°30′E // Elevation: 1,400M')">View Spot</button>
+                <button class="btn-primary" onclick="selectTrailFromSpot('Rajmachi Starlight Camp & Milky Way Bivouac')">Book Trek</button>
+                <button class="btn-reel" onclick="openVideoModal()">▶ Play Reel</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- RIGHT EDGE: Vertical Thumbnail Strip (Mia Kwan Exact Feature) -->
+        <aside class="thumbnail-rail" id="thumbRail" aria-label="Project Navigation Strip">
+          <div class="thumb-item active" data-target="spot-1" data-spot="1" data-title="Konkan Kada (01)">
+            <img src="assets/images/harishchandragad-konkan-kada.jpg" alt="Thumb Harishchandragad">
+            <span class="thumb-idx">01</span>
+          </div>
+          <div class="thumb-item" data-target="spot-2" data-spot="2" data-title="Rajmachi Forts (02)">
+            <img src="assets/images/rajmachi-starlight-skyscape.jpg" alt="Thumb Rajmachi">
+            <span class="thumb-idx">02</span>
+          </div>
+          <div class="thumb-item" data-target="spot-3" data-spot="3" data-title="Kalsubai Peak (03)">
+            <img src="assets/images/kalsubai-dawn-summit.jpg" alt="Thumb Kalsubai">
+            <span class="thumb-idx">03</span>
+          </div>
+          <div class="thumb-item" data-target="spot-4" data-spot="4" data-title="Andharban Forest (04)">
+            <img src="assets/images/andharban-misty-forest.jpg" alt="Thumb Andharban">
+            <span class="thumb-idx">04</span>
+          </div>
+          <div class="thumb-item" data-target="spot-5" data-spot="5" data-title="Devkund Plunge (05)">
+            <img src="assets/images/devkund-waterfall-plunge.jpg" alt="Thumb Devkund">
+            <span class="thumb-idx">05</span>
+          </div>
+          <div class="thumb-item" data-target="spot-6" data-spot="6" data-title="Lohagad Bastion (06)">
+            <img src="assets/images/lohagad-vinchu-kata.jpg" alt="Thumb Lohagad">
+            <span class="thumb-idx">06</span>
+          </div>
+          <div class="thumb-item" data-target="spot-7" data-spot="7" data-title="Sinhagad Lion (07)">
+            <img src="assets/images/sinhagad-lion-fort.jpg" alt="Thumb Sinhagad">
+            <span class="thumb-idx">07</span>
+          </div>
+          <div class="thumb-item" data-target="spot-8" data-spot="8" data-title="Celestial Skyscape (08)">
+            <img src="assets/images/hero-starry-mountain.jpg" alt="Thumb Celestial">
+            <span class="thumb-idx">08</span>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. TREK CUSTOMIZER / COST CALCULATOR
+       ===================================================================== -->
+  <section class="section-pad" id="calculator" style="background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div style="margin-bottom: 36px;">
+        <span class="section-tag">REAL-TIME COST ESTIMATOR</span>
+        <h2 class="section-title">Customize Your Mountain Escape</h2>
+        <p class="section-subtitle">
+          Transparent pricing. All departures include shared private transport from Pune or Mumbai, authentic local village meals, and satellite-equipped safety gear.
+        </p>
+      </div>
+
+      <div class="calc-wrapper">
+        <div class="calc-controls">
+          <div class="calc-group">
+            <label class="calc-label" for="trailSelect">
+              <span>1. Choose Your Trail</span>
+              <span id="trailPriceLabel" style="color:var(--accent);">₹2,499 Base</span>
+            </label>
+            <select class="calc-select" id="trailSelect">
+              <option value="2499" data-name="Rajmachi Starlight Camp & Milky Way Bivouac" selected>Rajmachi Starlight Camp &amp; Milky Way Bivouac (₹2,499)</option>
+              <option value="2199" data-name="Harishchandragad & Konkan Kada Summit">Harishchandragad &amp; Konkan Kada Summit (₹2,199)</option>
+              <option value="2299" data-name="Kalsubai Highest Peak Sunrise Ascent">Kalsubai Highest Peak Sunrise Ascent (₹2,299)</option>
+              <option value="1899" data-name="Andharban Dark Forest & Devkund Plunge">Andharban Dark Forest &amp; Devkund Plunge (₹1,899)</option>
+              <option value="1799" data-name="Lohagad Fort Vinchu Kata Ridge Walk">Lohagad Fort Vinchu Kata Ridge Walk (₹1,799)</option>
+              <option value="1699" data-name="Sinhagad Dawn Lion Fort Traverse">Sinhagad Dawn Lion Fort Traverse (₹1,699)</option>
+            </select>
+          </div>
+
+          <div class="calc-group">
+            <div class="calc-label">
+              <span>2. Group Size (Trekkers)</span>
+              <span id="groupSizeVal" style="color:var(--accent); font-weight:700;">2 Explorers</span>
+            </div>
+            <input type="range" min="1" max="10" value="2" class="range-slider" id="groupSizeSlider">
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted-dark); margin-top:4px; font-family:var(--font-mono);">
+              <span>1 Solo</span>
+              <span>4+ (10% Squad Discount)</span>
+              <span>10 Cap</span>
+            </div>
+          </div>
+
+          <div class="calc-group">
+            <label class="calc-label" for="hubSelect">3. Departure Pickup Hub</label>
+            <select class="calc-select" id="hubSelect">
+              <option value="pune">Pune (Swargate / Wakad / Hinjewadi) — Included</option>
+              <option value="mumbai">Mumbai (Dadar / Vashi / Thane) — Included</option>
+              <option value="lonavala">Lonavala / Midway Junction — Included</option>
+            </select>
+          </div>
+
+          <div class="calc-group">
+            <label class="calc-label" for="tierSelect">4. Expedition Format</label>
+            <select class="calc-select" id="tierSelect">
+              <option value="weekend" selected>Weekend Reset (Saturday Dawn to Sunday Dusk)</option>
+              <option value="stealth">Mid-Week Stealth (Tuesday/Thursday — Pure Silence)</option>
+              <option value="bivouac">Starlight Bivouac (Overnight Tent &amp; Sleeping Bag)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="calc-receipt">
+          <div>
+            <div class="squad-discount-alert" id="squadDiscountAlert">
+              ✓ 10% SQUAD DISCOUNT APPLIED (4+ EXPLORERS)
+            </div>
+            <h3 style="font-family:var(--font-serif); font-size:20px; margin-bottom:14px; color:var(--white);">Reservation Breakdown</h3>
+            <div class="receipt-row">
+              <span>Selected Trail</span>
+              <span id="receiptTrailName" style="color:var(--white); text-align:right; max-width:200px;">Rajmachi Starlight Camp</span>
+            </div>
+            <div class="receipt-row">
+              <span>Party Size</span>
+              <span id="receiptPartySize" style="color:var(--white);">2 Explorers</span>
+            </div>
+            <div class="receipt-row">
+              <span>Per Person Rate</span>
+              <span id="receiptPerPerson" style="color:var(--white);">₹2,499</span>
+            </div>
+            <div class="receipt-row">
+              <span>Transport &amp; Village Meals</span>
+              <span style="color:var(--accent);">Included</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="receipt-total">
+              <div>
+                <div style="font-size:11px; font-family:var(--font-mono); color:var(--muted);">TOTAL ESTIMATED COST</div>
+                <div style="font-size:11px; color:var(--muted-dark);">All inclusive (GST included)</div>
+              </div>
+              <div class="receipt-price" id="totalPrice">₹4,998</div>
+            </div>
+            <button class="btn-primary" style="width:100%; justify-content:center; margin-top:20px;" onclick="bookViaCalculator()">
+              <span>LOCK SPOTS VIA WHATSAPP →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. PERSPECTIVE TRANSFORMATION VISUALIZER
+       ===================================================================== -->
+  <section class="section-pad" id="perspective">
+    <div class="wrap">
+      <div style="margin-bottom: 30px;">
+        <span class="section-tag">TRANSFORMATION VISUALIZER</span>
+        <h2 class="section-title">The Perspective Shift: Cubicle vs Mountain</h2>
+        <p class="section-subtitle">
+          Drag the interactive divider to witness the tangible contrast between staying stuck in the concrete loop versus stepping out onto high Sahyadri ridges.
+        </p>
+      </div>
+
+      <div class="ba-wrapper">
+        <div class="ba-slider-container" id="baContainer">
+          <div class="ba-side ba-before">
+            <div class="ba-card-content">
+              <span class="ba-badge">THE MUNDANE LOOP (60-HR WORK WEEK)</span>
+              <h3 class="font-serif" style="font-size:22px; color:var(--white); margin-bottom:8px;">Slack pings, Hinjewadi traffic jams, and mental fog.</h3>
+              <p style="font-size:13px; color:#94A3B8; line-height:1.6;">
+                Cynicism, shallow chest-breathing, doomscrolling past midnight, and the constant feeling that another week slipped through your fingers without ever truly living.
+              </p>
+            </div>
+          </div>
+
+          <div class="ba-side ba-after" id="baAfterLayer">
+            <div class="ba-card-content">
+              <span class="ba-badge">THE KAIVALYA RESET (SATURDAY 6 AM)</span>
+              <h3 class="font-serif" style="font-size:22px; color:var(--white); margin-bottom:8px;">Above the cloudline, cold mist on your skin, lungs full of pure mountain air.</h3>
+              <p style="font-size:13px; color:#CBD5E1; line-height:1.6;">
+                Hot piping ginger chai in an earthen kulhad, deep campfire camaraderie, mud on your boots, and a quiet, unshakeable mental clarity that remains with you all month.
+              </p>
+            </div>
+          </div>
+
+          <div class="ba-handle" id="baHandle"></div>
+          <input type="range" min="0" max="100" value="50" class="ba-input-range" id="baInput" aria-label="Perspective slider">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. VERIFIED FIELD REPORTS (REVIEWS)
+       ===================================================================== -->
+  <section class="section-pad" id="reviews" style="background:var(--surface);">
+    <div class="wrap">
+      <div style="margin-bottom: 40px;">
+        <span class="section-tag">VERIFIED FIELD REPORTS</span>
+        <h2 class="section-title">Escapees From Pune &amp; Mumbai</h2>
+        <p class="section-subtitle">Real corporate professionals who traded their screens for high Sahyadri ridges.</p>
+      </div>
+
+      <div class="review-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            "I manage an engineering team of 28 in Hinjewadi. My brain felt like a fried motherboard. Standing at Konkan Kada watching the mist boil up at 6:30 AM made my entire quarterly sprint feel minuscule. I slept 9 uninterrupted hours for the first time in three years."
+          </p>
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">NK</div>
+            <div>
+              <div style="font-weight:700; color:var(--white);">Nikhil K.</div>
+              <div style="font-size:12px; color:var(--muted);">Tech Lead, Hinjewadi Phase 3 (Pune)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            "Solo female traveller here. The strict 10-person group cap and the mature, respectful crowd was a breath of fresh air. No loud speakers, no drunk frat boys. Just deep conversation, sacred silence under the stars at Rajmachi, and delicious village bhakri."
+          </p>
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">AD</div>
+            <div>
+              <div style="font-weight:700; color:var(--white);">Ananya D.</div>
+              <div style="font-size:12px; color:var(--muted);">Product VP, Bandra Kurla Complex (Mumbai)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            "The Andharban descent was otherworldly. Walking through dense rain-soaked ferns and emerging into the turquoise Devkund pool felt like entering an untouched prehistoric world. Kaivalya's pickup right from my door in Kalyani Nagar made it effortless."
+          </p>
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">RJ</div>
+            <div>
+              <div style="font-weight:700; color:var(--white);">Rohan J.</div>
+              <div style="font-size:12px; color:var(--muted);">Founder, Kalyani Nagar (Pune)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. FAQ & 100% GUARANTEE
+       ===================================================================== -->
+  <section class="section-pad" id="faq">
+    <div class="wrap">
+      <div style="text-align: center; margin-bottom: 48px;">
+        <span class="section-tag" style="justify-content:center;">HONEST CLARIFICATIONS</span>
+        <h2 class="section-title">Frequently Clarified Inquiries</h2>
+      </div>
+
+      <div class="faq-container">
+        <details class="faq-item" open>
+          <summary>I sit at a desk all week. Is this too physically demanding for me?</summary>
+          <div class="faq-content">
+            Our trails are graded specifically for moderately active corporate professionals. You don't need marathon stamina—you just need a pair of broken-in running or trekking shoes and an open heart. We climb at a steady, rhythmic cadence with intentional hydration pauses and breath breaks.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do pickups and drop-offs work between Mumbai and Pune?</summary>
+          <div class="faq-content">
+            We operate comfortable shared AC transport from central hubs in Pune (Swargate, Wakad, Hinjewadi) and Mumbai (Dadar, Vashi, Thane). We coordinate live WhatsApp trip lobbies 48 hours prior so you know your exact pickup window and fellow explorers.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What about safety and solo female travelers?</summary>
+          <div class="faq-content">
+            More than 45% of our community are solo female explorers. We enforce a zero-tolerance policy against alcohol, drugs, loud sound systems, and unsolicited behavior. Every batch is led by a wilderness-certified guide carrying satellite communication and comprehensive trauma medical kits.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What meals are provided during the expedition?</summary>
+          <div class="faq-content">
+            We partner with local families in base hamlets to serve fresh, steaming traditional Maharashtrian meals: woodfire-cooked Pithla, warm hand-patted Jowar/Bajra Bhakris, Thecha, seasonal wild greens, and hot ginger lemongrass tea in clay kulhads.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is your 100% Perspective Shift Guarantee?</summary>
+          <div class="faq-content">
+            If by Sunday evening you honestly feel this trek did not grant you genuine mental relief, clarity, and an authentic communion with the mountains, let us know via WhatsApp within 24 hours. We will issue a 100% refund with zero interrogations.
+          </div>
+        </details>
+
+        <div class="guarantee-box">
+          <h3 class="font-serif" style="font-size:22px; color:var(--accent); margin-bottom:8px;">The 100% Sahyadri Perspective Shift Guarantee</h3>
+          <p style="font-size:14px; color:#CBD5E1; max-width:620px; margin:0 auto; line-height:1.6;">
+            We don't sell commercial bus tours; we deliver mental liberation. If the high ridges don't renew your clarity, you don't pay.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. CONTACT & INSTANT WHATSAPP BRIDGE
+       ===================================================================== -->
+  <section class="section-pad" id="contact" style="background:#040705; border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <span class="section-tag">FINAL DEPARTURE RESERVATION</span>
+          <h2 class="section-title">Trade Your Cubicle For The Clouds This Saturday.</h2>
+          <p style="font-size:16px; color:var(--muted); line-height:1.7; margin-bottom:28px;">
+            Batches are strictly capped at 10 explorers. Once filled, departures close until the following weekend. Reserve your spot directly through our WhatsApp dispatch bridge.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:12px; font-family:var(--font-mono); font-size:12px; color:#CBD5E1;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="color:var(--accent);">✓</span> Direct WhatsApp Dispatch: +91 74101 23901
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="color:var(--accent);">✓</span> Mumbai &amp; Pune Doorstep Transport Included
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="color:var(--accent);">✓</span> Zero Commercial Crowd Guarantee
+            </div>
+          </div>
+        </div>
+
+        <div class="inquiry-card">
+          <h3 class="font-serif" style="font-size:22px; margin-bottom:18px; color:var(--white);">Lock Your Bivouac</h3>
+          <form id="inquiryForm" onsubmit="handleInquirySubmit(event)">
+            <div class="form-group">
+              <label for="userName">Your Full Name</label>
+              <input type="text" class="form-input" id="userName" placeholder="e.g. Rahul Sharma" required>
+            </div>
+            <div class="form-group">
+              <label for="userPhone">WhatsApp Contact Number</label>
+              <input type="tel" class="form-input" id="userPhone" placeholder="+91 98765 43210" required>
+            </div>
+            <div class="form-group">
+              <label for="formTrailSelect">Select Trail</label>
+              <select class="form-input" id="formTrailSelect">
+                <option value="Rajmachi Starlight Camp">Rajmachi Starlight Camp &amp; Milky Way Bivouac</option>
+                <option value="Harishchandragad Summit">Harishchandragad &amp; Konkan Kada Summit</option>
+                <option value="Kalsubai Dawn Peak">Kalsubai Highest Peak Sunrise Ascent</option>
+                <option value="Andharban Rainforest">Andharban Dark Forest &amp; Devkund Plunge</option>
+                <option value="Lohagad Vinchu Kata">Lohagad Fort Vinchu Kata Ridge Walk</option>
+                <option value="Sinhagad Lion Ridge">Sinhagad Dawn Lion Fort Traverse</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="formPickupHub">Pickup Hub</label>
+              <select class="form-input" id="formPickupHub">
+                <option value="Pune">Pune (Swargate / Wakad / Hinjewadi)</option>
+                <option value="Mumbai">Mumbai (Dadar / Vashi / Thane)</option>
+                <option value="Lonavala">Lonavala / Midway Junction</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%; justify-content:center; margin-top:8px;">
+              <span>RESERVE VIA WHATSAPP (INSTANT) →</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       9. LIGHTBOX MODAL & VIDEO MODAL
+       ===================================================================== -->
+  <div id="lightboxModal" onclick="closeLightbox(event)">
+    <div class="lightbox-box" onclick="event.stopPropagation()">
+      <button class="modal-close-btn" onclick="closeLightbox()" aria-label="Close Lightbox">✕</button>
+      <div class="lightbox-img-area">
+        <img id="lightboxImg" src="" alt="Exhibition High-Res Photograph">
+      </div>
+      <div class="lightbox-meta">
+        <h3 id="lightboxTitle" style="font-family:var(--font-serif); font-size:22px; color:var(--white); margin-bottom:6px;">Spot Name</h3>
+        <p id="lightboxDesc" style="font-size:12.5px; color:var(--accent); font-family:var(--font-mono);">Telemetry &amp; Coordinates</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="videoModal" onclick="closeVideoModal(event)">
+    <div class="video-dialog" onclick="event.stopPropagation()">
+      <button class="modal-close-btn" onclick="closeVideoModal()" aria-label="Close Video">✕</button>
+      <video id="ambientVideoPlayer" controls playsinline loop>
+        <source src="assets/videos/sahyadri-ambient-loop.mp4" type="video/mp4">
+        Your browser does not support video playback.
+      </video>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       10. FOOTER (MIA KWAN EXACT SPECIFICATIONS)
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+
+      <!-- Sanskrit/Devanagari calligraphy logo mark (use the कै seal) -->
+      <div class="footer-brand-row">
+        <div class="footer-logo-unit">
+          <div class="seal-stamp" style="width:34px; height:34px; font-size:16px;">कै</div>
+          <div>
+            <span class="footer-logo-title">KAIVALYA (कैवल्य)</span>
+            <span style="font-family:var(--font-mono); font-size:10px; color:var(--muted); display:block; letter-spacing:2px;">MUMBAI • SAHYADRI • PUNE</span>
+          </div>
+        </div>
+
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--accent); letter-spacing:1px;">
+          WHATSAPP: +91 74101 23901
+        </div>
+      </div>
+
+      <!-- Sitemap, Policies, Socials rows -->
+      <div class="footer-links-row">
+        <!-- Sitemap row: SPOTS • ABOUT • PRICING • CONTACT -->
+        <div class="footer-sitemap">
+          <a href="#projects">SPOTS</a>
+          <span>•</span>
+          <a href="#about">ABOUT</a>
+          <span>•</span>
+          <a href="#calculator">PRICING</a>
+          <span>•</span>
+          <a href="#contact">CONTACT</a>
+        </div>
+
+        <!-- Policy row: PRIVACY POLICY • ACCESSIBILITY -->
+        <div class="footer-policies">
+          <a href="#faq">PRIVACY POLICY</a>
+          <span>•</span>
+          <a href="#faq">ACCESSIBILITY</a>
+        </div>
+
+        <!-- Social row: YOUTUBE • INSTAGRAM • X • WHATSAPP -->
+        <div class="footer-socials">
+          <a href="https://youtube.com" target="_blank" rel="noopener">YOUTUBE</a>
+          <span>•</span>
+          <a href="https://instagram.com" target="_blank" rel="noopener">INSTAGRAM</a>
+          <span>•</span>
+          <a href="https://x.com" target="_blank" rel="noopener">X</a>
+          <span>•</span>
+          <a href="https://api.whatsapp.com/send?phone=917410123901" target="_blank" rel="noopener">WHATSAPP</a>
+        </div>
+      </div>
+
+      <!-- Built with ♥ by Kaivalya Sahyadri Collective -->
+      <div class="footer-bottom-row">
+        <div>
+          Built with ♥ by Kaivalya Sahyadri Collective
+        </div>
+        <div>
+          © 2026 KAIVALYA. ALL RIGHTS RESERVED. BORTLE 3 HERITAGE INITIATIVE.
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       11. VANILLA JAVASCRIPT ENGINE
+       ===================================================================== -->
+  <script>
+    // 1. Mobile Menu Drawer Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    function toggleMobileMenu() {
+      if (mobileDrawer) {
+        mobileDrawer.classList.toggle('active');
+      }
+    }
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    }
+
+    // 2. Starfield Canvas Engine with Subtle Meteor Streaks
+    (function initStarfield() {
+      const canvas = document.getElementById('starfieldCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let stars = [];
+      let meteors = [];
+
+      function resize() {
+        const hero = document.getElementById('hero');
+        if (!hero) return;
+        width = canvas.width = hero.offsetWidth;
+        height = canvas.height = hero.offsetHeight;
+        createStars();
+      }
+
+      function createStars() {
+        stars = [];
+        const count = Math.floor((width * height) / 3800);
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height * 0.9,
+            size: Math.random() * 1.6 + 0.3,
+            alpha: Math.random() * 0.8 + 0.2,
+            twinkleSpeed: Math.random() * 0.03 + 0.008,
+            twinklePhase: Math.random() * Math.PI * 2,
+            isEmerald: Math.random() > 0.85
+          });
+        }
+      }
+
+      function spawnMeteor() {
+        if (meteors.length < 2 && Math.random() < 0.015) {
+          meteors.push({
+            x: Math.random() * width * 0.8,
+            y: Math.random() * height * 0.4,
+            len: Math.random() * 80 + 40,
+            speed: Math.random() * 8 + 6,
+            angle: Math.PI / 4 + (Math.random() - 0.5) * 0.2,
+            opacity: 1
+          });
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Stars
+        for (let s of stars) {
+          s.twinklePhase += s.twinkleSpeed;
+          const currentAlpha = s.alpha * (0.6 + 0.4 * Math.sin(s.twinklePhase));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          if (s.isEmerald) {
+            ctx.fillStyle = `rgba(16, 185, 129, ${currentAlpha})`;
+          } else {
+            ctx.fillStyle = `rgba(255, 250, 242, ${currentAlpha})`;
+          }
+          ctx.fill();
+        }
+
+        // Shooting stars
+        spawnMeteor();
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          m.x += Math.cos(m.angle) * m.speed;
+          m.y += Math.sin(m.angle) * m.speed;
+          m.opacity -= 0.016;
+
+          if (m.opacity <= 0) {
+            meteors.splice(i, 1);
+            continue;
+          }
+
+          const tailX = m.x - Math.cos(m.angle) * m.len;
+          const tailY = m.y - Math.sin(m.angle) * m.len;
+
+          const grad = ctx.createLinearGradient(tailX, tailY, m.x, m.y);
+          grad.addColorStop(0, 'rgba(16, 185, 129, 0)');
+          grad.addColorStop(1, `rgba(255, 255, 255, ${m.opacity})`);
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(tailX, tailY);
+          ctx.lineTo(m.x, m.y);
+          ctx.stroke();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animate();
+    })();
+
+    // 3. Right Thumbnail Strip Navigation & Scroll Spy (Mia Kwan Exact Feature)
+    const projectRows = document.querySelectorAll('.project-row');
+    const thumbItems = document.querySelectorAll('.thumb-item');
+    const currentSpotDigit = document.getElementById('currentSpotDigit');
+
+    function setActiveSpot(spotIndex) {
+      // Format 01..08
+      const formatted = String(spotIndex).padStart(2, '0');
+      if (currentSpotDigit) {
+        currentSpotDigit.textContent = formatted;
+      }
+
+      thumbItems.forEach(t => {
+        if (t.getAttribute('data-spot') === String(spotIndex)) {
+          t.classList.add('active');
+        } else {
+          t.classList.remove('active');
+        }
+      });
+
+      projectRows.forEach(r => {
+        if (r.getAttribute('data-spot') === String(spotIndex)) {
+          r.classList.add('is-active');
+        } else {
+          r.classList.remove('is-active');
+        }
+      });
+    }
+
+    // Click on thumbnail scrolls smoothly to that project
+    thumbItems.forEach(thumb => {
+      thumb.addEventListener('click', () => {
+        const targetId = thumb.getAttribute('data-target');
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth' });
+          const spotNum = thumb.getAttribute('data-spot');
+          setActiveSpot(spotNum);
+        }
+      });
+    });
+
+    // IntersectionObserver to spy on active project card
+    const observerOptions = {
+      root: null,
+      rootMargin: '-30% 0px -40% 0px',
+      threshold: 0.1
+    };
+
+    const projectObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const spotIndex = entry.target.getAttribute('data-spot');
+          if (spotIndex) {
+            setActiveSpot(spotIndex);
+          }
+        }
+      });
+    }, observerOptions);
+
+    projectRows.forEach(row => projectObserver.observe(row));
+
+    // Handle hash on load (instant scroll for deep linking / testing)
+    if (window.location.hash) {
+      try {
+        const el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView({ behavior: 'auto' });
+      } catch (e) {}
+    }
+
+    // 4. Category Filter Buttons
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        projectRows.forEach(row => {
+          const cat = row.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            row.style.display = 'grid';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 5. Lightbox Modal
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+
+    function openLightbox(src, title, desc) {
+      lightboxImg.src = src;
+      lightboxTitle.textContent = title;
+      lightboxDesc.textContent = desc;
+      lightboxModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(e) {
+      if (!e || e.target === lightboxModal || e.target.classList.contains('modal-close-btn')) {
+        lightboxModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // 6. Video Player Modal
+    const videoModal = document.getElementById('videoModal');
+    const videoPlayer = document.getElementById('ambientVideoPlayer');
+
+    function openVideoModal() {
+      videoModal.classList.add('open');
+      if (videoPlayer) videoPlayer.play();
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVideoModal(e) {
+      if (!e || e.target === videoModal || e.target.classList.contains('modal-close-btn')) {
+        videoModal.classList.remove('open');
+        if (videoPlayer) videoPlayer.pause();
+        document.body.style.overflow = '';
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeVideoModal();
+      }
+    });
+
+    // 7. Trek Customizer & Cost Calculator
+    const trailSelect = document.getElementById('trailSelect');
+    const groupSlider = document.getElementById('groupSizeSlider');
+    const groupValText = document.getElementById('groupSizeVal');
+    const totalPriceEl = document.getElementById('totalPrice');
+    const trailPriceLabel = document.getElementById('trailPriceLabel');
+    const squadDiscountAlert = document.getElementById('squadDiscountAlert');
+    const receiptTrailName = document.getElementById('receiptTrailName');
+    const receiptPartySize = document.getElementById('receiptPartySize');
+    const receiptPerPerson = document.getElementById('receiptPerPerson');
+
+    function updateCalculator() {
+      if (!trailSelect || !groupSlider) return;
+      const baseRate = parseInt(trailSelect.value, 10);
+      const count = parseInt(groupSlider.value, 10);
+      const selectedOption = trailSelect.options[trailSelect.selectedIndex];
+      const trailName = selectedOption.getAttribute('data-name') || selectedOption.text;
+
+      let effectiveRate = baseRate;
+      let hasDiscount = count >= 4;
+
+      if (hasDiscount) {
+        effectiveRate = Math.round(baseRate * 0.9);
+        squadDiscountAlert.style.display = 'block';
+      } else {
+        squadDiscountAlert.style.display = 'none';
+      }
+
+      const total = effectiveRate * count;
+
+      trailPriceLabel.textContent = `₹${baseRate.toLocaleString('en-IN')} Base`;
+      groupValText.textContent = `${count} ${count === 1 ? 'Explorer' : 'Explorers'}`;
+      receiptTrailName.textContent = trailName;
+      receiptPartySize.textContent = `${count} ${count === 1 ? 'Explorer' : 'Explorers'}`;
+      receiptPerPerson.textContent = `₹${effectiveRate.toLocaleString('en-IN')}`;
+      totalPriceEl.textContent = `₹${total.toLocaleString('en-IN')}`;
+    }
+
+    if (trailSelect && groupSlider) {
+      trailSelect.addEventListener('change', updateCalculator);
+      groupSlider.addEventListener('input', updateCalculator);
+      updateCalculator();
+    }
+
+    function bookViaCalculator() {
+      const selectedOption = trailSelect.options[trailSelect.selectedIndex];
+      const trailName = selectedOption.getAttribute('data-name') || selectedOption.text;
+      const count = groupSlider.value;
+      const hub = document.getElementById('hubSelect').value;
+      const total = totalPriceEl.textContent;
+
+      const message = `Namaste Kaivalya! I want to lock spots for my trek:\n` +
+                      `🏔️ Trail: ${trailName}\n` +
+                      `👥 Group Size: ${count} Explorer(s)\n` +
+                      `🚗 Pickup Hub: ${hub.toUpperCase()}\n` +
+                      `💰 Estimated Subtotal: ${total}\n\n` +
+                      `Please confirm availability for this upcoming weekend!`;
+
+      const waUrl = `https://api.whatsapp.com/send?phone=917410123901&text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    function selectTrailFromSpot(trailText) {
+      const trailSel = document.getElementById('trailSelect');
+      if (trailSel) {
+        for (let i = 0; i < trailSel.options.length; i++) {
+          if (trailSel.options[i].getAttribute('data-name').includes(trailText) || trailText.includes(trailSel.options[i].value)) {
+            trailSel.selectedIndex = i;
+            break;
+          }
+        }
+        updateCalculator();
+      }
+      const calcSec = document.getElementById('calculator');
+      if (calcSec) {
+        calcSec.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // 8. Perspective Transformation Slider
+    const baInput = document.getElementById('baInput');
+    const baAfterLayer = document.getElementById('baAfterLayer');
+    const baHandle = document.getElementById('baHandle');
+
+    if (baInput && baAfterLayer && baHandle) {
+      baInput.addEventListener('input', (e) => {
+        const val = e.target.value;
+        baAfterLayer.style.clipPath = `polygon(0 0, ${val}% 0, ${val}% 100%, 0 100%)`;
+        baHandle.style.left = `${val}%`;
+      });
+    }
+
+    // 9. Lead Inquiry Form to WhatsApp Bridge
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('userName').value.trim();
+      const phone = document.getElementById('userPhone').value.trim();
+      const trail = document.getElementById('formTrailSelect').value;
+      const hub = document.getElementById('formPickupHub').value;
+
+      const message = `Namaste Kaivalya! New Expedition Inquiry:\n` +
+                      `👤 Name: ${name}\n` +
+                      `📞 Phone: ${phone}\n` +
+                      `🏔️ Trail: ${trail}\n` +
+                      `🚗 Pickup Hub: ${hub}\n\n` +
+                      `Please reserve my spot for this upcoming weekend!`;
+
+      const waUrl = `https://api.whatsapp.com/send?phone=917410123901&text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaivalya Sahyadri · Small-Group Treks, Mumbai ⇄ Pune</title>
+<style>
+:root{--bg:#060A08;--j1:#0E1612;--j2:#14201A;--em:#10B981;--st:#FFFAF2;--red:#D92D20;--mut:#9db2a6;--ln:rgba(255,250,242,.13);--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--st);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;background-image:radial-gradient(rgba(16,185,129,.09) 1px,transparent 1px);background-size:28px 28px}
+a{color:inherit}
+.tick{background:var(--em);color:#04120c;font:600 12px var(--mono);text-align:center;padding:8px 12px;letter-spacing:.04em}
+.tick i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#04120c;margin-right:8px;animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 5vw;background:rgba(6,10,8,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 20px var(--serif);letter-spacing:.14em}
+.seal{display:grid;place-items:center;width:34px;height:34px;background:var(--red);color:#fff;border-radius:4px;font:700 17px var(--serif);letter-spacing:0;transform:rotate(-4deg)}
+nav{display:flex;gap:26px;font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--em)}
+.btn{display:inline-block;border:1px solid var(--em);background:var(--em);color:#04120c;padding:13px 24px;font:600 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{background:transparent;color:var(--em)}.btn.o{background:transparent;color:var(--st);border-color:var(--ln)}.btn.o:hover{border-color:var(--em);color:var(--em)}
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 110px);overflow:hidden}
+.wm{position:absolute;left:-1vw;bottom:-3vw;font:700 17vw/1 var(--serif);color:rgba(255,250,242,.045);letter-spacing:.04em;pointer-events:none;z-index:0}
+.hl{position:relative;z-index:2;display:flex;align-items:center;padding:6vw 5vw}
+.card{background:rgba(14,22,18,.78);border:1px solid var(--ln);backdrop-filter:blur(8px);padding:clamp(24px,3.5vw,52px);max-width:600px}
+.eye{font:12px var(--mono);letter-spacing:.2em;color:var(--em);text-transform:uppercase}
+h1{font:400 clamp(44px,6.4vw,92px)/.98 var(--serif);margin:16px 0 18px;letter-spacing:-.01em}
+h1 em{color:var(--em);font-style:italic}
+.lede{color:var(--mut);max-width:46ch}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font:12px var(--mono);margin:26px 0;border-top:1px solid var(--ln);padding-top:18px}
+.spec dt{color:var(--mut);letter-spacing:.14em}.spec dd{color:var(--st)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hr{position:relative;min-height:420px}.hr svg,.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.hr .stamp{position:absolute;top:20px;right:20px;z-index:2}
+.tw{animation:tw 3s infinite}@keyframes tw{50%{opacity:.2}}
+.cap{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--ln);background:var(--j1)}
+.cap div{padding:30px 5vw;border-right:1px solid var(--ln)}.cap div:last-child{border:0}
+.cap b{display:block;font:400 22px var(--serif);margin-bottom:4px}.cap span{color:var(--mut);font-size:14px}
+.sec{padding:90px 5vw 30px}
+h2{font:400 clamp(34px,4.6vw,64px)/1.05 var(--serif)}h2 span{color:var(--em);font-style:italic}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px;align-items:center}
+.tabs button{background:none;border:1px solid var(--ln);color:var(--mut);padding:8px 16px;font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.tabs button.on{background:var(--em);color:#04120c;border-color:var(--em)}
+.cnt{margin-left:auto;font:13px var(--mono);color:var(--em)}
+.feed{padding-right:0}
+.row{display:grid;grid-template-columns:1fr 1fr;min-height:76vh;border-top:1px solid var(--ln)}
+.ph{position:relative;overflow:hidden;min-height:340px;background:var(--j1)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.ph:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 60%,rgba(6,10,8,.6));pointer-events:none}
+.ph .tag{position:absolute;left:18px;bottom:16px;z-index:3;font:11px var(--mono);letter-spacing:.16em;background:rgba(6,10,8,.7);border:1px solid var(--ln);padding:5px 10px}
+.inf{padding:5vw;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,var(--j1),var(--bg))}
+.num{font:400 clamp(60px,8vw,120px)/1 var(--serif);color:rgba(16,185,129,.22)}
+.inf h3{font:400 clamp(30px,3.6vw,52px)/1.05 var(--serif);margin:6px 0 14px}
+.inf p{color:var(--mut);max-width:52ch}
+.inf dl{display:grid;grid-template-columns:130px 1fr;font:12px var(--mono);margin:22px 0;border-top:1px solid var(--ln)}
+.inf dt,.inf dd{padding:9px 0;border-bottom:1px solid var(--ln)}.inf dt{color:var(--mut);letter-spacing:.14em}
+.rail{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;background:rgba(6,10,8,.85);border:1px solid var(--ln);border-right:0}
+.rail a{width:46px;height:46px;display:grid;place-items:center;font:12px var(--mono);color:var(--mut);text-decoration:none;border-bottom:1px solid var(--ln)}
+.rail a:last-child{border:0}.rail a.on{background:var(--em);color:#04120c}.rail a:hover:not(.on){color:var(--em)}
+.rail.off{display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start;margin-top:36px}
+.pan{background:var(--j1);border:1px solid var(--ln);padding:32px}
+.big{font:400 56px var(--serif);color:var(--em)}
+input[type=range]{width:100%;accent-color:var(--em);margin:14px 0}
+label{display:block;font:11px var(--mono);letter-spacing:.14em;color:var(--mut);margin:16px 0 6px;text-transform:uppercase}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--ln);color:var(--st);padding:12px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--em)}
+.q{background:var(--j2);padding:24px;border-left:2px solid var(--em)}.q p{font:italic 18px/1.5 var(--serif)}.q small{display:block;margin-top:12px;color:var(--mut);font:11px var(--mono);letter-spacing:.1em}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+details{border-top:1px solid var(--ln);padding:18px 0}details:last-child{border-bottom:1px solid var(--ln)}
+summary{cursor:pointer;font:400 20px var(--serif);list-style:none;display:flex;justify-content:space-between}summary:after{content:"+";color:var(--em)}details[open] summary:after{content:"–"}
+details p{color:var(--mut);margin-top:10px;max-width:70ch}
+.guar{background:var(--em);color:#04120c;padding:16px 22px;margin:30px 0 10px;font:600 13px var(--mono);letter-spacing:.06em}
+footer{margin-top:90px;border-top:1px solid var(--ln);padding:34px 5vw;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut);font:12px var(--mono)}
+@media(min-width:901px){.feed,.sec.fd{padding-right:46px}}
+@media(max-width:900px){nav{display:none}.hero,.row,.two{grid-template-columns:1fr}.hr{min-height:360px;order:-1}.cap,.qs{grid-template-columns:1fr}.cap div{border-right:0;border-bottom:1px solid var(--ln)}.rail{display:none}.row{min-height:0}}
+</style></head><body>
+<div class="tick"><i></i><span id="tk"></span></div>
+<header><a class="logo" href="#top"><span class="seal">कै</span>KAIVALYA</a>
+<nav><a href="#trails">Trails</a><a href="#plan">Plan</a><a href="#voices">Voices</a><a href="#faq">FAQ</a></nav>
+<a class="btn" href="#book">Book a trail</a></header>
+
+<section class="hero" id="top"><div class="wm">KAIVALYA</div>
+<div class="hl"><div class="card">
+<div class="eye">कैवल्य · Stillness above the noise</div>
+<h1>Leave the screen.<br><em>Find the ridge.</em></h1>
+<p class="lede">Intimate Sahyadri treks between Mumbai and Pune, led by an ex-software engineer who burned out in Hinjewadi and found his quiet on the summits. Never more than ten explorers.</p>
+<dl class="spec"><dt>LOCATION</dt><dd>Western Ghats, Maharashtra</dd><dt>GROUP</dt><dd>Max 10 explorers</dd><dt>PICKUPS</dt><dd>Mumbai · Pune · Lonavala</dd><dt>GUIDE</dt><dd>Ex-IT, 8+ years on the trails</dd></dl>
+<div class="cta"><a class="btn" href="#book">Reserve your seat</a><a class="btn o" href="#trails">See the 8 trails ↓</a></div>
+</div></div>
+<div class="hr" id="heroart"><div class="seal stamp" style="width:48px;height:48px;font-size:24px">कै</div></div></section>
+
+<section class="cap"><div><b>Zero crowds</b><span>Ten people, one guide, no whistles and no megaphones.</span></div><div><b>Mumbai &amp; Pune hubs</b><span>Shared pickups so you never drive after a long descent.</span></div><div><b>Village woodfire feasts</b><span>Dinner cooked by local families on every overnight.</span></div></section>
+
+<section class="sec fd" id="trails"><div class="eye">Projects · अन्वेषण</div><h2>Eight trails. <span>One quiet mind.</span></h2>
+<div class="tabs" id="tabs"></div></section>
+<div class="feed" id="feed"></div>
+<nav class="rail" id="rail" aria-label="Trail navigation"></nav>
+
+<section class="sec fd" id="plan"><div class="eye">Plan it</div><h2>What will it <span>cost you?</span></h2>
+<div class="two"><div class="pan"><label>Explorers in your squad</label><input type="range" id="n" min="1" max="10" value="2">
+<div>Squad of <b id="nv">2</b> <span id="dc" style="color:var(--em);font:12px var(--mono)"></span></div>
+<div class="big" id="tot">₹0</div><div style="color:var(--mut);font:12px var(--mono)" id="per"></div>
+<p style="color:var(--mut);margin-top:14px;font-size:14px">Includes guide, permits, village meals and shared pickup. Sample pricing, confirmed on WhatsApp.</p>
+<a class="btn" style="margin-top:18px" id="wa1" href="#book">Send this to WhatsApp</a></div>
+<div><div class="guar">100% PERSPECTIVE GUARANTEE · IF THE TRAIL DOESN’T RESET YOU, TELL US.</div>
+<div id="faqs"></div></div></div></section>
+
+<section class="sec fd" id="voices"><div class="eye">Verified field reports</div><h2>They came back <span>lighter.</span></h2>
+<div class="qs"><div class="q"><p>“Eight years in Hinjewadi and I’d forgotten what silence sounds like. Andharban fixed it.”</p><small>PRIYA · SOFTWARE LEAD, PUNE</small></div>
+<div class="q"><p>“Rajmachi felt like hiking with a wise friend, not a noisy tour company.”</p><small>ANYA · BRAND STRATEGIST, BANDRA</small></div>
+<div class="q"><p>“We were nervous about fitness. The pacing was patient and the sunset spot was a secret.”</p><small>SIDDHARTH &amp; MEERA · KOREGAON PARK</small></div></div>
+<p style="color:var(--mut);font:11px var(--mono);margin-top:12px">Sample testimonials, replace with real ones before launch.</p></section>
+
+<section class="sec fd" id="book"><div class="eye">Direct dispatch</div><h2>Ask the guide <span>directly.</span></h2>
+<div class="two"><form class="pan" id="f" onsubmit="return false">
+<label>Name</label><input id="fn" required><label>Phone / WhatsApp</label><input id="fp" inputmode="tel">
+<label>Departing from</label><select id="fc"><option>Pune</option><option>Mumbai</option><option>Somewhere between</option></select>
+<label>Preferred trail</label><select id="ft"></select>
+<label>What’s making you feel stuck?</label><textarea id="fm" rows="3"></textarea>
+<button class="btn" id="fb" style="margin-top:20px;width:100%">Send via WhatsApp</button></form>
+<div class="pan"><div class="eye">Seasonal calendar</div>
+<dl class="spec" style="border:0;padding:0"><dt>JUN–SEP</dt><dd>Monsoon: waterfalls, Andharban, Devkund</dd><dt>OCT–NOV</dt><dd>Post-monsoon green: forts and ridges</dd><dt>DEC–FEB</dt><dd>Cloud seas: Kalsubai, Harishchandragad</dd><dt>MAR–MAY</dt><dd>Night treks and Milky Way camps</dd></dl>
+<p style="color:var(--mut)">Direct line: <a href="https://wa.me/917410123901" style="color:var(--em)">+91 74101 23901</a></p></div></div></section>
+<footer><span>कै KAIVALYA SAHYADRI · Mumbai ⇄ Pune</span><span>Max 10 explorers · Leave no trace</span></footer>
+
+<script>
+const WA="917410123901",$=s=>document.querySelector(s);
+function R(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function scene(o,k){const r=R(o.seed),g="g"+k,sc=o.sun||"#fff";
+let s=`<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.sky[0]}"/><stop offset=".8" stop-color="${o.sky[1]}"/></linearGradient><radialGradient id="${g}s"><stop offset="0" stop-color="${sc}" stop-opacity=".95"/><stop offset="1" stop-color="${sc}" stop-opacity="0"/></radialGradient><filter id="${g}b"><feGaussianBlur stdDeviation="16"/></filter></defs><rect width="800" height="600" fill="url(#${g})"/>`;
+if(o.night){s+=`<ellipse cx="400" cy="210" rx="460" ry="64" fill="#cfe8ff" opacity=".2" filter="url(#${g}b)" transform="rotate(-28 400 210)"/><ellipse cx="400" cy="210" rx="360" ry="22" fill="#fff" opacity=".12" filter="url(#${g}b)" transform="rotate(-28 400 210)"/>`;
+for(let i=0;i<150;i++)s+=`<circle cx="${r()*800|0}" cy="${r()*380|0}" r="${(.4+r()*1.2).toFixed(1)}" fill="#fff" opacity="${(.4+r()*.6).toFixed(2)}"${i%6?"":' class="tw" style="animation-delay:'+(r()*3).toFixed(1)+'s"'}/>`}
+if(o.sunx)s+=`<circle cx="${o.sunx}" cy="360" r="250" fill="url(#${g}s)"/>`;
+if(o.cloud)s+=`<ellipse cx="400" cy="470" rx="520" ry="70" fill="#fff" opacity=".35" filter="url(#${g}b)"/>`;
+const f=o.f||[];
+o.l.forEach(([c,b,a],j)=>{if(j==o.l.length-1){
+ if(f.includes("peak"))s+=`<path d="M300 560 L500 290 L700 560Z" fill="${o.l[1][0]}"/><path d="M488 292h24v-10l-12-14-12 14z M492 292v14h16v-14z" fill="#f4e3c3"/>`;
+ if(f.includes("cliff"))s+=`<path d="M0 600V300H430L396 345L440 600Z" fill="${o.l[1][0]}"/>`;
+ if(f.includes("ridge"))s+=`<path d="M0 520L520 410 740 385 770 395 540 440 0 570Z" fill="${o.l[1][0]}"/>`;
+ if(f.includes("falls"))s+=`<rect x="372" y="230" width="38" height="290" fill="#e8fffb" opacity=".8"/><rect x="418" y="260" width="12" height="260" fill="#e8fffb" opacity=".5"/><ellipse cx="400" cy="520" rx="130" ry="26" fill="#2dd4bf" opacity=".85"/>`;
+ if(f.includes("tent"))s+=`<circle cx="260" cy="480" r="46" fill="#f5b942" opacity=".25"/><path d="M225 505l35-48 35 48z" fill="#f5b942"/><path d="M260 505l0-48 12 0 23 48z" fill="#c98d1a"/>`;
+ if(f.includes("fort")||f.includes("gate")){let x=f.includes("gate")?300:430;s+=`<rect x="${x}" y="468" width="200" height="60" fill="${o.fc||'#101a14'}"/>`;for(let i=0;i<10;i++)s+=`<rect x="${x+i*20+2}" y="458" width="12" height="12" fill="${o.fc||'#101a14'}"/>`;
+  s+=f.includes("gate")?`<path d="M370 528V490q30-34 60 0V528Z" fill="${o.sky[1]}" opacity=".7"/>`:`<rect x="${x+150}" y="430" width="34" height="98" fill="${o.fc||'#101a14'}"/>`}
+ if(f.includes("trees"))for(let i=0;i<26;i++){let x=r()*800,y=470+r()*70,h=40+r()*50;s+=`<path d="M${x} ${y}l-${h/4} 0 ${h/4}-${h} ${h/4} ${h}z" fill="${i%2?'#0a2a1c':'#0d3b27'}"/>`}
+ if(f.includes("hiker"))s+=`<circle cx="470" cy="478" r="5" fill="#e8744f"/><path d="M470 483v22m0-16l-8 8m8-8l8 8m-8 14l-6 12m6-12l6 12" stroke="#05100a" stroke-width="3.5" fill="none"/>`}
+ let d=`M0 600L0 ${b}`;for(let x=0;x<=800;x+=32)d+=`L${x} ${(b-a*(r()*.75+Math.sin(x/120+j*2.3)*.45)).toFixed(0)}`;
+ s+=`<path d="${d}L800 600Z" fill="${c}"/>`;
+ if(j<o.l.length-1&&o.mist!==0)s+=`<ellipse cx="${200+r()*400|0}" cy="${b+34}" rx="340" ry="26" fill="#fff" opacity=".1" filter="url(#${g}b)"/>`});
+return s+"</svg>"}
+const S=[
+{n:"Harishchandragad",c:"Konkan Kada",t:"summit",el:"1,424 m",gr:"Hard",du:"2 days · 1 night",loc:"Ahmednagar",img:"harishchandragad-konkan-kada",d:"A concave basalt wall that drops 500 metres into the Konkan. Come at dawn for cloud inversions and, with luck, the circular Brocken spectre.",o:{seed:11,sky:["#1b2a4a","#f4a261"],sunx:560,sun:"#ffd9a0",cloud:1,f:["cliff"],l:[["#24415a",330,90],["#1a3340",410,70],["#0d1f26",500,40]]}},
+{n:"Rajmachi Twin Forts",c:"Starlight Bastion",t:"fort night",el:"826 m",gr:"Easy–Moderate",du:"2 days · 1 night",loc:"Lonavala",img:"rajmachi-starlight-skyscape",d:"Shrivardhan and Manaranjan, Maratha sentinels over the Bor Ghat. Bortle-3 skies make this our best Milky Way camp.",o:{seed:22,night:1,sky:["#050914","#16304a"],f:["fort","tent"],l:[["#12283a",400,80],["#0b1b28",470,60],["#050d12",525,30]]}},
+{n:"Kalsubai Peak",c:"Supreme Summit",t:"summit",el:"1,646 m",gr:"Moderate",du:"1 day · pre-dawn start",loc:"Bari, Akole",img:"kalsubai-dawn-summit",d:"Maharashtra’s highest point. Iron ladders up rock chimneys, a summit shrine, and a sea of cloud in every direction.",o:{seed:33,sky:["#2b2d5e","#f6b26b"],sunx:300,sun:"#ffe2a8",cloud:1,f:["peak"],l:[["#3b4f7a",360,70],["#2a3d58",430,60],["#14232e",520,30]]}},
+{n:"Andharban",c:"Dark Forest Descent",t:"forest water",el:"680 m descent",gr:"Moderate",du:"1 day",loc:"Pune district",img:"andharban-misty-forest",d:"A tunnel of evergreen canopy where monsoon fog keeps sunlight off the moss. Walk it slowly and quietly.",o:{seed:44,sky:["#27443a","#9fc4b0"],cloud:1,f:["trees","hiker"],l:[["#4f7d6a",380,70],["#2e5a49",440,60],["#123226",510,30]]}},
+{n:"Devkund Waterfall",c:"Hidden Plunge Pool",t:"water forest",el:"160 m",gr:"Easy",du:"1 day",loc:"Bhira, Raigad",img:"devkund-waterfall-plunge",d:"Three streams fall into a turquoise pool inside a jungle canyon. Cold water, loud silence.",o:{seed:55,sky:["#17382f","#6fb7a0"],f:["falls"],l:[["#1c4a3d",250,60],["#123629",330,50],["#0a2119",470,30]]}},
+{n:"Lohagad · Vinchu Kata",c:"Scorpion-Tail Ridge",t:"fort",el:"1,033 m",gr:"Easy",du:"1 day",loc:"Lonavala",img:"lohagad-vinchu-kata",d:"A knife-edge fortified spur stretching 1.5 km into the clouds, with 2,000 years of dynasties behind it.",o:{seed:66,sky:["#3d4a6b","#e6b78a"],sunx:620,sun:"#ffd7a0",cloud:1,f:["ridge","fort"],fc:"#1a2630",l:[["#4a5a7a",350,70],["#2d3d52",420,60],["#16222c",520,30]]}},
+{n:"Sinhagad Fort",c:"The Lion’s Gateway",t:"fort",el:"1,312 m",gr:"Easy–Moderate",du:"Half day",loc:"Pune",img:"sinhagad-lion-fort",d:"Where Tanaji Malusare scaled a 300 m cliff by night in 1670. Walk through the gateway under storm light.",o:{seed:77,sky:["#2b2438","#8a7a96"],cloud:1,f:["gate"],fc:"#17141f",l:[["#4a4560",360,70],["#2e2a40",430,60],["#14111d",520,30]]}},
+{n:"High Ridge Skyscape",c:"Celestial Camp",t:"night",el:"1,400 m",gr:"Moderate",du:"2 days · 1 night",loc:"Continental divide",img:"hero-starry-mountain",d:"A dark-sky plateau where the Milky Way arcs over ancient volcanic trap. Tents, tea, and a lot of sky.",o:{seed:88,night:1,sky:["#03060f","#10263a"],f:["tent"],l:[["#0f2232",380,80],["#091722",460,60],["#04090e",530,30]]}}];
+$("#heroart").insertAdjacentHTML("afterbegin",scene({seed:5,night:1,sky:["#03060f","#143047"],f:["tent"],l:[["#10283a",360,100],["#0a1a27",440,80],["#04090e",520,40]]},"h"));
+const T=[["all","All"],["summit","Summits"],["fort","Forts"],["forest","Forest"],["water","Water"],["night","Night sky"]];
+$("#feed").innerHTML=S.map((s,i)=>`<article class="row" id="t${i}" data-t="${s.t}"><div class="ph">${scene(s.o,i)}<img src="assets/images/${s.img}.jpg" alt="${s.n}" onerror="this.remove()"><span class="tag">${s.c.toUpperCase()}</span></div><div class="inf"><div class="num">${String(i+1).padStart(2,"0")}</div><div class="eye">${s.c}</div><h3>${s.n}</h3><p>${s.d}</p><dl><dt>ELEVATION</dt><dd>${s.el}</dd><dt>GRADE</dt><dd>${s.gr}</dd><dt>DURATION</dt><dd>${s.du}</dd><dt>REGION</dt><dd>${s.loc}</dd></dl><div class="cta"><a class="btn" href="#book" data-p="${i}">Book this trail</a></div></div></article>`).join("");
+$("#ft").innerHTML=S.map(s=>`<option>${s.n}</option>`).join("");
+$("#tabs").innerHTML=T.map((t,i)=>`<button data-k="${t[0]}"${i?"":' class="on"'}>${t[1]}</button>`).join("")+'<span class="cnt" id="cn"></span>';
+const rows=[...document.querySelectorAll(".row")];let act=0;
+function vis(){return rows.filter(r=>r.style.display!="none")}
+function rail(){const v=vis();$("#rail").innerHTML=v.map(r=>{const i=r.id.slice(1);return`<a href="#${r.id}" data-i="${i}" title="${S[i].n}">${String(+i+1).padStart(2,"0")}</a>`}).join("");mark(act)}
+function mark(i){act=i;const v=vis();const p=v.findIndex(r=>r.id=="t"+i);$("#cn").textContent=`[ ${String(Math.max(p,0)+1).padStart(2,"0")} / ${String(v.length).padStart(2,"0")} ]`;document.querySelectorAll("#rail a").forEach(a=>a.classList.toggle("on",a.dataset.i==i))}
+$("#tabs").onclick=e=>{const k=e.target.dataset.k;if(!k)return;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b==e.target));rows.forEach(r=>r.style.display=k=="all"||r.dataset.t.includes(k)?"":"none");const v=vis();if(v[0])act=+v[0].id.slice(1);rail()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(+e.target.id.slice(1))}),{rootMargin:"-45% 0px -45% 0px"});rows.forEach(r=>io.observe(r));rail();
+document.querySelectorAll("[data-p]").forEach(a=>a.onclick=()=>{$("#ft").selectedIndex=a.dataset.p});
+const P=1499,n=$("#n");
+function calc(){const c=+n.value,dis=c>=4,per=dis?Math.round(P*.9):P;$("#nv").textContent=c;$("#dc").textContent=dis?"· 10% squad discount applied":"· 4+ explorers get 10% off";$("#tot").textContent="₹"+(per*c).toLocaleString("en-IN");$("#per").textContent=`₹${per.toLocaleString("en-IN")} per explorer`;$("#wa1").href=`https://wa.me/${WA}?text=`+encodeURIComponent(`Hi! We are a squad of ${c}. Estimate ₹${(per*c).toLocaleString("en-IN")}. Which dates are open?`)}
+n.oninput=calc;calc();
+$("#faqs").innerHTML=[["Do I need to be fit?","No. Easy trails like Lohagad and Devkund suit first-timers, and we set the pace by the slowest walker."],["How do pickups work?","Shared pickups run from Pune and Mumbai, with a Lonavala meeting point for those in between."],["Why only ten people?","Small groups leave a smaller footprint, move faster, and let the guide actually talk to you."],["What should I pack?","Grippy shoes, 2 L of water, a rain shell, a torch and a change of clothes. We send a full list on booking."],["What if it rains?","Monsoon is part of the trail. If conditions are unsafe, we reschedule you to the next batch at no cost."]].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
+$("#fb").onclick=()=>{const v=id=>$(id).value.trim();if(!v("#fn")){$("#fn").focus();return}window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(`Hi, I’m ${v("#fn")} (${v("#fp")||"no phone"}) from ${v("#fc")}. Interested in ${v("#ft")}. ${v("#fm")?"I feel stuck because: "+v("#fm"):""}`),"_blank")};
+function tk(){const d=new Date(),t=new Date(d);t.setDate(d.getDate()+((6-d.getDay()+7)%7||7));t.setHours(4,0,0,0);const ms=t-d,h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);$("#tk").textContent=`NEXT BATCH DEPARTS ${t.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"}).toUpperCase()} · ${Math.floor(h/24)}D ${h%24}H ${m}M · MAX 10 EXPLORERS`}tk();setInterval(tk,6e4);
+</script></body></html>

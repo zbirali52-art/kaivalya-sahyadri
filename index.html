@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaivalya · Sahyadri Treks, Mumbai ⇄ Pune</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:wght@400;700&family=Noto+Serif+Devanagari:wght@400;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+:root {
+  --paper: #F5EBD4;
+  --card: rgba(205, 213, 180, .94);
+  --card-dark: #12261c;
+  --tan: #b6a35c;
+  --ink: #12261c;
+  --mut: #5a6a56;
+  --em: #0c5a43;
+  --emd: #0a7d58;
+  --sf: #F2A93B;
+  --red: #C8201A;
+  --ln: rgba(18, 38, 28, .22);
+  --serif: "Almendra", "Noto Serif Devanagari", "Iowan Old Style", Georgia, serif;
+  --mono: "Courier Prime", "Courier New", ui-monospace, monospace;
+  color-scheme: light;
+  box-sizing: border-box;
+}
+*, *:before, *:after { box-sizing: inherit; margin: 0; padding: 0; }
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* MIA KWAN DOT MATRIX PATTERN */
+.grid-bg {
+  background-image: radial-gradient(rgba(18, 38, 28, .22) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* APP NAVIGATION TABS / PAGES */
+.page {
+  display: none;
+  width: 100%;
+}
+.page.active {
+  display: block;
+}
+
+/* FIXED MINIMAL HEADER */
+.nav-stamp {
+  position: fixed;
+  top: 14px;
+  left: 18px;
+  z-index: 50;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.stamp-btn {
+  background: var(--paper);
+  border: 1px solid var(--ln);
+  padding: 8px 14px;
+  font: 700 11px var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,.08);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: .2s;
+}
+.stamp-btn:hover { background: var(--card); border-color: var(--em); }
+
+.nav-seal {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 50;
+  width: 44px;
+  height: 52px;
+  background: var(--red);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(200, 32, 26, .35);
+  border-radius: 2px;
+  font-family: "Noto Serif Devanagari", serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.1;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+/* ============================================================
+   PAGE 1: CELESTIAL HERO (#page-hero)
+   ============================================================ */
+.hero-stage {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background: #020705;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url("assets/images/hero-starry-mountain.jpg") center bottom / cover no-repeat;
+  transition: filter 1.2s ease, transform 1.2s ease;
+  z-index: 1;
+}
+.hero-celestial-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 65%;
+  pointer-events: none;
+  z-index: 2;
+}
+.hero-watermark {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--serif);
+  font-size: clamp(80px, 16vw, 240px);
+  font-weight: 700;
+  letter-spacing: .24em;
+  color: rgba(245, 235, 212, .05);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 3;
+}
+.hero-vt {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-family: var(--serif);
+  font-size: 14px;
+  letter-spacing: .35em;
+  color: var(--sf);
+  opacity: .85;
+  z-index: 4;
+}
+.hero-center {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  margin: auto auto 20px auto;
+  max-width: 90vw;
+}
+.hero-center h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(38px, 6vw, 76px);
+  line-height: 1.1;
+  color: #fff;
+  letter-spacing: .02em;
+  text-shadow: 0 4px 30px rgba(0,0,0,.9);
+}
+.hero-subtitle {
+  margin-top: 14px;
+  font-size: 12px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--paper);
+  opacity: .85;
+}
+.hero-clock-bar {
+  margin: 22px auto 0;
+  width: 320px;
+  position: relative;
+  touch-action: none;
+}
+.hero-clock-track {
+  position: relative;
+  height: 3px;
+  background: rgba(255,255,255,.25);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.hero-clock-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 14px;
+  height: 14px;
+  background: var(--sf);
+  border: 2px solid #000;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px var(--sf);
+}
+.hero-clock-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--paper);
+  opacity: .6;
+  margin-top: 6px;
+  letter-spacing: .12em;
+}
+.hero-bottom-bar {
+  position: relative;
+  z-index: 6;
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--ln);
+  padding: 16px 4vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.hero-meta-table {
+  display: flex;
+  gap: 28px;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  flex-wrap: wrap;
+}
+.hero-meta-item small { display: block; color: var(--mut); margin-bottom: 2px; }
+.hero-meta-item b { color: var(--ink); font-weight: 700; }
+.hero-actions { display: flex; gap: 12px; }
+
+/* BUTTONS */
+.btn {
+  background: var(--em);
+  color: var(--paper);
+  border: 1px solid var(--em);
+  padding: 10px 20px;
+  font: 700 11px var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all .25s ease;
+  border-radius: 2px;
+}
+.btn:hover {
+  background: var(--emd);
+  border-color: var(--emd);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(12, 90, 67, .3);
+}
+.btn.g {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ln);
+}
+.btn.g:hover {
+  background: var(--card);
+  border-color: var(--em);
+}
+.btn-icon {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ln);
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: .2s;
+}
+.btn-icon:hover { background: var(--card); border-color: var(--em); }
+
+/* ============================================================
+   PAGE 2: THE JOURNEY TO STILLNESS (#page-guide)
+   ============================================================ */
+.guide-stage {
+  min-height: 100vh;
+  padding: 80px 7vw 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.guide-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ln);
+  margin-bottom: 30px;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.guide-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(24px, 4vw, 50px);
+  align-items: start;
+}
+.kv-frame, .kv-info {
+  border: 1px solid var(--tan);
+  background: var(--card);
+  box-shadow: 0 8px 30px rgba(18, 38, 28, .08);
+  border-radius: 2px;
+}
+.kv-frame {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.kv-view {
+  position: relative;
+  height: 310px;
+  max-height: 320px;
+  width: 100%;
+  overflow: hidden;
+  background: #0d1612;
+  border: 1px solid rgba(18, 38, 28, .2);
+  border-radius: 2px;
+  box-shadow: inset 0 0 40px rgba(0,0,0,.6);
+}
+.kv-world {
+  position: absolute;
+  inset: 0;
+}
+.kv-pl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: opacity .45s ease, transform .45s ease;
+  will-change: transform, opacity;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.02);
+}
+.kv-pl.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+.kv-cap {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .68rem;
+  color: var(--mut);
+  text-align: center;
+  letter-spacing: .06em;
+}
+.kv-bar2 {
+  position: relative;
+  padding: 8px 18px 0;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+.kv-trk {
+  position: relative;
+  height: 6px;
+  background: rgba(18, 38, 28, .2);
+  border-radius: 3px;
+}
+.kv-trk i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: var(--sf);
+  border-radius: 3px;
+}
+.kv-trk u {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: var(--em);
+  border: 3px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--em), 0 2px 8px rgba(0, 0, 0, .35);
+}
+.kv-tks {
+  position: relative;
+  height: 24px;
+  font-size: .56rem;
+  color: var(--mut);
+}
+.kv-tks span {
+  position: absolute;
+  top: 8px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-family: var(--mono);
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: color .2s;
+}
+.kv-tks span::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 1px;
+  height: 5px;
+  background: var(--mut);
+}
+.kv-tks span.on { color: var(--em); font-weight: 700; }
+
+.kv-info {
+  padding: clamp(20px, 2.6vw, 36px);
+  display: flex;
+  flex-direction: column;
+}
+.kv-txt { transition: opacity .22s, transform .22s; }
+.kv-txt.o { opacity: 0; transform: translateY(8px); }
+.kv-dv { margin: 0; font-size: 1.15rem; color: var(--em); font-family: var(--serif); }
+.kv-info h2 {
+  text-wrap: balance;
+  margin: 6px 0 4px;
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  line-height: 1.08;
+  font-family: var(--serif);
+}
+.kv-info .kv-dv2 { font-size: 1.35rem; color: var(--em); margin: 0 0 12px; font-family: var(--serif); }
+.kv-info p.kv-body {
+  margin: 0 0 16px;
+  font-family: var(--mono);
+  font-size: .78rem;
+  line-height: 1.85;
+  letter-spacing: .02em;
+}
+.kv-tbl {
+  border-top: 1px solid var(--ln);
+  padding-top: 12px;
+  font-family: var(--mono);
+  font-size: .74rem;
+  text-transform: uppercase;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 20px;
+}
+.kv-tbl span { color: var(--mut); }
+.kv-tbl b { font-weight: 700; }
+.kv-end {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--ln);
+}
+.kv-end .kv-dv { font-size: 1.15rem; margin-bottom: 12px; }
+.kv-end .kv-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ============================================================
+   PAGE 3: 13 TRAILS SHOWCASE (MIA KWAN FULL VIEWPORT SCROLL SNAP)
+   ============================================================ */
+.trails-page {
+  position: relative;
+  background: var(--paper);
+}
+.trails-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 80px 14px 210px;
+  border-bottom: 1px solid var(--ln);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 35;
+}
+.trails-title-group h2 { font: 400 clamp(24px, 2.8vw, 36px)/1 var(--serif); }
+.trails-title-group span { font-size: 11px; color: var(--mut); letter-spacing: .08em; text-transform: uppercase; }
+.badge-count {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 6px 14px;
+  font-size: 11px;
+  letter-spacing: .14em;
+  border-radius: 2px;
+  font-weight: 700;
+}
+.color-toggle-btn {
+  background: var(--card);
+  border: 1px solid var(--tan);
+  padding: 6px 14px;
+  font: 700 11px var(--mono);
+  cursor: pointer;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: .2s;
+}
+.color-toggle-btn:hover { background: var(--sf); }
+
+.mq {
+  overflow: hidden;
+  border-block: 1px solid var(--ln);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 0;
+  white-space: nowrap;
+}
+.mq div {
+  display: inline-block;
+  animation: mq 55s linear infinite;
+  font: 400 16px var(--serif);
+  letter-spacing: .25em;
+}
+@keyframes mq { to { transform: translateX(-50%); } }
+
+/* MIA KWAN SCROLL-SNAP CONTAINER */
+.trails-scroll-wrap {
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  height: calc(100vh - 65px);
+  scroll-behavior: smooth;
+  position: relative;
+}
+
+/* Slide Project Row (100vh Full-Height Slide Snap) */
+.slide {
+  height: calc(100vh - 65px);
+  min-height: 560px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding: 20px 110px 20px 8vw;
+  position: relative;
+  border-bottom: 1px solid rgba(18, 38, 28, .12);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.slide .sn {
+  position: absolute;
+  left: 3vw;
+  top: 4vh;
+  font: 400 clamp(64px, 9vw, 130px)/1 var(--serif);
+  color: rgba(12, 90, 67, .12);
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+.slide .pf {
+  aspect-ratio: 16/10;
+  background: #060a08;
+  cursor: pointer;
+  overflow: hidden;
+  border: 1px solid var(--ln);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .14);
+  position: relative;
+  border-radius: 2px;
+}
+.slide .pf-expand-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(18, 38, 28, .85);
+  color: var(--paper);
+  font: 700 10px var(--mono);
+  letter-spacing: .1em;
+  padding: 5px 10px;
+  border-radius: 2px;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.2);
+  transition: all .25s ease;
+  z-index: 4;
+}
+.slide .pf:hover .pf-expand-badge {
+  background: var(--sf);
+  color: var(--ink);
+  border-color: var(--sf);
+}
+
+/* STRICT MONOCHROME BY DEFAULT -> DRAMATIC RADIANT COLOR ON HOVER */
+.slide .pf img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%) contrast(1.18) brightness(.92);
+  transition: filter .65s cubic-bezier(0.16, 1, 0.3, 1), transform .65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.slide .pf:hover img,
+.slide:hover .pf img,
+body.all-vibrant .slide .pf img {
+  filter: grayscale(0%) saturate(1.45) contrast(1.12) brightness(1.05);
+  transform: scale(1.04);
+}
+
+.slide .badge-new {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--sf);
+  color: var(--ink);
+  font: 700 10px var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 2px;
+  z-index: 5;
+}
+.slide .tx-tag {
+  font-size: 10px;
+  letter-spacing: .16em;
+  color: var(--mut);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.slide h3 {
+  font: 400 clamp(24px, 2.6vw, 36px)/1.15 var(--serif);
+  margin-bottom: 8px;
+}
+.slide h3 small {
+  display: block;
+  font-size: .56em;
+  color: var(--emd);
+  margin-top: 2px;
+}
+.slide .tx p {
+  max-width: 44ch;
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+.slide dl {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 10px 0;
+  border-block: 1px solid var(--ln);
+  margin-bottom: 18px;
+}
+.slide dt { color: var(--mut); padding: 3px 0; }
+.slide dd { padding: 3px 0; font-weight: 700; }
+.slide .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* MIA KWAN FLOATING THUMBNAIL RAIL (RIGHT EDGE) */
+.rail {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 40;
+  max-height: 82vh;
+  overflow-y: auto;
+  padding: 6px 4px;
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  opacity: .45;
+  transition: all .25s ease;
+}
+.rail-item:hover, .rail-item.on {
+  opacity: 1;
+  transform: scale(1.05);
+}
+.rail-num {
+  font-size: 9px;
+  color: var(--mut);
+  font-weight: 700;
+  width: 14px;
+}
+.rail-item.on .rail-num { color: var(--em); font-weight: 900; }
+.rail-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid var(--ln);
+  background: #000;
+}
+.rail-item.on .rail-thumb {
+  border-color: var(--em);
+  box-shadow: 0 0 0 2px var(--em);
+}
+.rail-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: filter .3s;
+}
+.rail-item:hover .rail-thumb img,
+.rail-item.on .rail-thumb img {
+  filter: grayscale(0%);
+}
+
+/* MIA KWAN BOTTOM-LEFT CORNER PAGINATION */
+.corner-pagination {
+  position: fixed;
+  bottom: 22px;
+  left: 28px;
+  z-index: 40;
+  background: var(--paper);
+  border: 1px solid var(--ln);
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.08);
+  border-radius: 2px;
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+.corner-pagination button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font: 700 13px var(--mono);
+  color: var(--ink);
+  padding: 2px 6px;
+  border-radius: 2px;
+  transition: background .2s;
+}
+.corner-pagination button:hover { background: var(--card); color: var(--em); }
+.corner-pagination .top-jump {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ============================================================
+   EXPEDITION DRAWER (#dt) — COMPREHENSIVE TRAIL GUIDE
+   ============================================================ */
+#dt {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--paper) radial-gradient(rgba(40,90,60,.2) 1px, transparent 1px) 0 0/24px 24px;
+  overflow-y: auto;
+  display: none;
+}
+#dt.on { display: block; }
+
+.drawer-top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ln);
+  padding: 14px 6vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+}
+.drawer-top-nav { display: flex; gap: 10px; align-items: center; }
+
+.dg {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  padding: 40px 6vw 40px;
+  align-items: start;
+}
+
+/* EDITORIAL PHOTO MASONRY GALLERY */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ln);
+  background: #060a08;
+  cursor: zoom-in;
+  border-radius: 2px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.08);
+}
+.gallery-item.span-2 {
+  grid-column: span 2;
+  aspect-ratio: 16/10;
+}
+.gallery-item.aspect-3-4 { aspect-ratio: 3/4; }
+.gallery-item.aspect-1-1 { aspect-ratio: 1/1; }
+.gallery-item.aspect-16-10 { aspect-ratio: 16/10; }
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%) contrast(1.12);
+  transition: filter .5s cubic-bezier(0.16, 1, 0.3, 1), transform .5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gallery-item:hover img {
+  filter: grayscale(0%) saturate(1.35) contrast(1.1);
+  transform: scale(1.04);
+}
+.gallery-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 12px 8px;
+  background: linear-gradient(transparent, rgba(18,38,28,.88));
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: .08em;
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+.gallery-item:hover .gallery-caption { opacity: 1; }
+
+/* STICKY DRAWER INFO COLUMN */
+.di {
+  position: sticky;
+  top: 80px;
+  background: var(--card);
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--tan);
+  border-radius: 2px;
+  box-shadow: 0 8px 30px rgba(18, 38, 28, .08);
+}
+.di .di-tag {
+  font-size: 10px;
+  letter-spacing: .16em;
+  color: var(--mut);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.di h3 {
+  font: 400 clamp(26px, 2.8vw, 38px)/1.15 var(--serif);
+  margin-bottom: 6px;
+}
+.di h3 small {
+  display: block;
+  font-size: .56em;
+  color: var(--emd);
+  margin-top: 2px;
+}
+.di p {
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+.di dl {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding: 12px 0;
+  border-block: 1px solid var(--ln);
+  margin-bottom: 20px;
+}
+.di dt { color: var(--mut); padding: 3px 0; }
+.di dd { padding: 3px 0; font-weight: 700; }
+.di-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* 3-COLUMN DEEP BRIEFING */
+.dx2 {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: clamp(20px, 3vw, 40px);
+  margin: 10px 6vw 0;
+  padding: 36px 0 50px;
+  border-top: 1px solid var(--ln);
+}
+.dx2 h5 {
+  font: 400 22px var(--serif);
+  margin-bottom: 10px;
+}
+.dx2 h5 small { font-size: .62em; color: var(--emd); margin-left: 6px; }
+.dx2 p { font-size: 12px; line-height: 1.7; color: var(--ink); margin-bottom: 12px; }
+.dm { display: flex; gap: 5px; margin: 8px 0 16px; }
+.dm u { width: 22px; height: 8px; background: var(--ln); border-radius: 1px; }
+.dm u.on { background: var(--em); }
+.dx2 ol, .dx2 ul { list-style: none; padding: 0; }
+.dx2 li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ln);
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 10px;
+  font-size: 12px;
+}
+.dx2 ul li { grid-template-columns: 20px 1fr; }
+.dx2 li b { color: var(--emd); font-weight: 700; }
+
+/* CONTINUE THE WALK (EXPLORING OTHER TRAILS) */
+.cw {
+  margin: 0 6vw 60px;
+  padding: 36px 0 50px;
+  border-top: 1px solid var(--ln);
+}
+.cw h5 { font: 400 24px var(--serif); margin-bottom: 20px; }
+.cw h5 small { font-size: .6em; color: var(--emd); margin-left: 8px; }
+.cw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cw-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16/10;
+  background: #000;
+  cursor: pointer;
+  border: 1px solid var(--ln);
+  transition: transform .3s ease, border-color .3s ease;
+  border-radius: 2px;
+}
+.cw-card:hover { transform: translateY(-4px); border-color: var(--em); }
+.cw-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%);
+  transition: filter .45s ease, transform .45s ease;
+}
+.cw-card:hover img { filter: grayscale(0%); transform: scale(1.05); }
+.cw-cap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 32px 14px 10px;
+  background: linear-gradient(transparent, rgba(18, 38, 28, .92));
+  color: var(--paper);
+  pointer-events: none;
+}
+.cw-cap h6 { font: 400 16px/1.2 var(--serif); color: #fff; }
+.cw-cap small {
+  display: block;
+  font-size: 10px;
+  color: var(--tan);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+/* PRICING & BOOKING (BELOW SLIDES) */
+.trail-extras {
+  background: var(--paper);
+  border-top: 1px solid var(--ln);
+  padding: 60px 8vw;
+}
+.calc-card {
+  background: var(--card);
+  border: 1px solid var(--tan);
+  padding: 36px;
+  border-radius: 2px;
+  margin-bottom: 40px;
+}
+.calc-card h4 { font: 400 28px var(--serif); margin-bottom: 10px; }
+
+/* LIGHTBOX MODAL */
+#lb {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(8, 12, 10, .96);
+  display: none;
+  place-items: center;
+  cursor: zoom-out;
+  padding: 20px;
+}
+#lb.on { display: grid; }
+#lb img {
+  max-width: 92vw;
+  max-height: 88vh;
+  object-fit: contain;
+  border-radius: 2px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.8);
+}
+
+/* BOOKING MODAL (#book-modal) */
+#book-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(10, 16, 12, .8);
+  backdrop-filter: blur(8px);
+  display: none;
+  place-items: center;
+  padding: 20px;
+}
+#book-modal.on { display: grid; }
+.bm-card {
+  background: var(--paper);
+  border: 1px solid var(--tan);
+  width: 100%;
+  max-width: 520px;
+  padding: 32px;
+  border-radius: 2px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+  position: relative;
+}
+.bm-card h3 { font: 400 28px var(--serif); margin-bottom: 8px; }
+.bm-card p { font-size: 12px; color: var(--mut); margin-bottom: 20px; }
+.form-grp { margin-bottom: 14px; }
+.form-grp label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+.form-grp input, .form-grp select, .form-grp textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid var(--ln);
+  font-family: var(--mono);
+  font-size: 12px;
+  border-radius: 2px;
+  outline: none;
+}
+.form-grp input:focus, .form-grp select:focus, .form-grp textarea:focus { border-color: var(--em); }
+
+/* RESPONSIVENESS */
+@media(max-width: 900px) {
+  .guide-grid, .dg, .dx2, .cw-grid { grid-template-columns: 1fr; }
+  .trails-nav-bar { padding: 65px 20px 14px; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .slide { grid-template-columns: 1fr; height: auto; min-height: 0; padding: 60px 6vw 40px; scroll-snap-align: none; }
+  .trails-scroll-wrap { scroll-snap-type: none; height: auto; }
+  .rail, .hero-vt, .corner-pagination { display: none !important; }
+  .di { position: static; }
+}
+</style>
+</head>
+<body class="grid-bg">
+
+<!-- NAVIGATION HEADER STAMP -->
+<div class="nav-stamp">
+  <button class="stamp-btn" onclick="toggleNavMenu()">☰ Kaivalya — कैवल्य</button>
+</div>
+<a class="nav-seal" href="#page-hero" onclick="switchPage('hero')">
+  <span>कै</span>
+  <span>व</span>
+  <span>ल्य</span>
+</a>
+
+<!-- ============================================================
+     PAGE 1: CELESTIAL HERO
+     ============================================================ -->
+<div id="page-hero" class="page active">
+  <div class="hero-stage">
+    <div class="hero-bg" id="hero-bg"></div>
+    <canvas class="hero-celestial-canvas" id="celestial-canvas"></canvas>
+    <div class="hero-watermark">KAIVALYA</div>
+    <div class="hero-vt">॥ ॐ ॥ तदा द्रष्टुः स्वरूपेऽवस्थानम् ॥</div>
+
+    <div class="hero-center">
+      <h1>Climbing Silence.<br>Framing Summits.</h1>
+      <div class="hero-subtitle">Sahyadri Wilderness Expeditions · Mumbai ⇄ Pune</div>
+      <div class="hero-clock-bar" id="hero-clock-bar">
+        <div class="hero-clock-track" id="hero-clock-track">
+          <div class="hero-clock-thumb" id="hero-clock-thumb"></div>
+        </div>
+        <div class="hero-clock-labels">
+          <span>DUSK</span>
+          <span>STARLIGHT</span>
+          <span>DAWN</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-bottom-bar">
+      <div class="hero-meta-table">
+        <div class="hero-meta-item"><small>LOCATION · स्थान</small><b>Western Ghats</b></div>
+        <div class="hero-meta-item"><small>REACH · पहुँच</small><b>Mumbai ⇄ Pune</b></div>
+        <div class="hero-meta-item"><small>GROUP · समूह</small><b>Max 10 per batch</b></div>
+        <div class="hero-meta-item"><small>SUMMITS · शिखर</small><b>13 Documented</b></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn" onclick="switchPage('guide')">Meet Your Guide · परिचय →</button>
+        <button class="btn g" onclick="switchPage('trails')">Explore Trails (13) · अन्वेषण →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 2: THE JOURNEY TO STILLNESS
+     ============================================================ -->
+<div id="page-guide" class="page">
+  <div class="guide-stage">
+    <div class="guide-header-bar">
+      <span style="color:var(--em);font-weight:700">PAGE 02 / 03 · THE JOURNEY TO STILLNESS · यात्रा</span>
+      <button class="btn" onclick="switchPage('trails')">Explore Trails (13) · अन्वेषण →</button>
+    </div>
+
+    <div class="guide-grid">
+      <div class="kv-frame">
+        <div class="kv-view">
+          <div class="kv-world">
+            <div class="kv-pl active" style="background-image:url('assets/images/journey-traffic-gridlock.jpg')"></div>
+            <div class="kv-pl" style="background-image:url('assets/images/journey-office-grind.jpg')"></div>
+            <div class="kv-pl" style="background-image:url('assets/images/journey-misty-trailhead.jpg')"></div>
+            <div class="kv-pl" style="background-image:url('assets/images/journey-emerald-climb.jpg')"></div>
+            <div class="kv-pl" style="background-image:url('assets/images/journey-first-light-dawn.jpg')"></div>
+            <div class="kv-pl" style="background-image:url('assets/images/journey-summit-ridge.jpg')"></div>
+          </div>
+        </div>
+        <div class="kv-cap">* Click or drag stops below to walk from city gridlock to the silent summit.</div>
+        <div class="kv-bar2" id="journey-bar">
+          <div class="kv-trk"><i id="journey-fill"></i><u id="journey-knob"></u></div>
+          <div class="kv-tks" id="journey-ticks">
+            <span style="left:0%" class="on">Traffic</span>
+            <span style="left:20%">The Grind</span>
+            <span style="left:40%">Trailhead</span>
+            <span style="left:60%">Ascent</span>
+            <span style="left:80%">First Light</span>
+            <span style="left:100%">Summit</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kv-info">
+        <div class="kv-txt" id="journey-txt">
+          <div class="kv-dv" id="j-dv1">दैनंदिन</div>
+          <h2 id="j-h2">City Gridlock</h2>
+          <div class="kv-dv2" id="j-dv2">संसार</div>
+          <p class="kv-body" id="j-p">Bumper to bumper on the Western Express Highway. Red brake lights reflecting off rain-slick asphalt. 7:42 PM, horns blaring, nowhere to move.</p>
+          <div class="kv-tbl">
+            <span>Noise · ध्वनि</span><b id="j-m1">86 dB</b>
+            <span>Pulse · नाड़ी</span><b id="j-m2">88 bpm</b>
+            <span>Open Tabs · विचार</span><b id="j-m3">14</b>
+          </div>
+        </div>
+        <div class="kv-end">
+          <div class="kv-dv">॥ ॐ शान्तिः शान्तिः शान्तिः ॥</div>
+          <div class="kv-row">
+            <button class="btn" onclick="switchPage('trails')">Explore 13 Trails · अन्वेषण →</button>
+            <button class="btn g" onclick="openBooking('General Expedition')">Contact Guide · संपर्क</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 3: 13 TRAILS SHOWCASE (MIA KWAN FULL VIEWPORT SCROLL SNAP)
+     ============================================================ -->
+<div id="page-trails" class="page">
+  <div class="trails-nav-bar">
+    <div class="trails-title-group">
+      <h2>13 Sacred Summits · अन्वेषण</h2>
+      <span>Page 03 / 03 · Fine-Art Sahyadri Collection</span>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="color-toggle-btn" id="color-toggle" onclick="toggleColorMode()">◐ Color: Hover Only</button>
+      <button class="btn g" onclick="switchPage('guide')">← Back to Journey</button>
+      <div class="badge-count">13 Expeditions</div>
+    </div>
+  </div>
+
+  <div class="mq">
+    <div>॥ शान्तम् शिवम् अद्वैतम् ॥ &nbsp;•&nbsp; 13 DOCUMENTED SAHYADRI SUMMITS &nbsp;•&nbsp; BASTIONS OF CHHATRAPATI SHIVAJI MAHARAJ &nbsp;•&nbsp; WESTERN GHATS PRESERVATION COLLECTIVE &nbsp;•&nbsp;</div>
+  </div>
+
+  <!-- MIA KWAN SCROLL SNAP CONTAINER -->
+  <div class="trails-scroll-wrap" id="trails-scroll-wrap">
+    <article class="slide" id="trail-01" data-index="0">
+      <div class="sn">01</div>
+      <div class="pf" onclick="openDrawer(0)">
+        
+        <img src="assets/images/harishchandragad-konkan-kada.jpg" alt="Harishchandragad — Konkan Kada" loading="lazy">
+        <span class="pf-expand-badge">Explore 7 Photos · गॅलरी ↗</span>
+      </div>
+      <div class="tx">
+        <div class="tx-tag">6TH CENTURY KALACHURI BASTION</div>
+        <h3>Harishchandragad — Konkan Kada<small>हरिश्चंद्रगड · कोकणकडा</small></h3>
+        <p>Standing at the edge of the legendary Konkan Kada semicircular vertical overhang dropping 500 meters into the Konkan valley. At sunrise, clouds fill the valley floor creating an infinite sea of rolling white mist beneath your feet.</p>
+        <dl>
+          <dt>Elevation · उंची</dt><dd>1,424 M</dd>
+          <dt>Coordinates · स्थान</dt><dd>19°23'18"N 73°46'33"E</dd>
+          <dt>Category · प्रकार</dt><dd>HIGH CLIFF OVERHANG</dd>
+          <dt>Difficulty · काठिण्य</dt><dd>CHALLENGING</dd>
+          <dt>Season · सर्वोत्तम काळ</dt><dd>OCT — FEB</dd>
+          <dt>Transit · मार्ग</dt><dd>MUMBAI / PUNE VIA IGATPURI</dd>
+        </dl>
+        <div class="actions">
+          <button class="btn btn-detail" onclick="openDrawer(0)">Explore Trail Details · संपूर्ण माहिती →</button>
+          <button class="btn g" onclick="openBooking('Harishchandragad — Konkan Kada')">Book Trek · नोंदणी</button>
+          <button class="btn-icon" title="View High-Res" onclick="openLightbox('assets/images/harishchandragad-konkan-kada.jpg')">⛶</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide" id="trail-02" data-index="1">
+      <div class="sn">02</div>
+      <div class="pf" onclick="openDrawer(1)">
+        
+        <img src="assets/images/rajmachi-starlight-skyscape.jpg" alt="Rajmachi Twin Forts" loading="lazy">
+        <span class="pf-expand-badge">Explore 7 Photos · गॅलरी ↗</span>
+      </div>
+      <div class="tx">
+        <div class="tx-tag">BOR GHAT STARLIGHT CITADELS</div>
+        <h3>Rajmachi Twin Forts<small>राजमाची · श्रीवर्धन व मनरंजन</small></h3>
+        <p>Twin fortified citadels Shrivardhan and Manaranjan overlooking the ancient Bor Ghat trade corridor. Ancient stone ramparts under an unfiltered Milky Way sky with Bortle Class 3 night sky quality.</p>
+        <dl>
+          <dt>Elevation · उंची</dt><dd>826 M</dd>
+          <dt>Coordinates · स्थान</dt><dd>18°49'33"N 73°23'44"E</dd>
+          <dt>Category · प्रकार</dt><dd>TWIN BASTION & NIGHT CAMP</dd>
+          <dt>Difficulty · काठिण्य</dt><dd>EASY–MODERATE</dd>
+          <dt>Season · सर्वोत्तम काळ</dt><dd>OCT — MAY (FIREFLIES IN JUN)</dd>
+          <dt>Transit · मार्ग</dt><dd>LONAVALA ⇄ KHANDALA</dd>
+        </dl>
+        <div class="actions">
+          <button class="btn btn-detail" onclick="openDrawer(1)">Explore Trail Details · संपूर्ण माहिती →</button>
+          <button class="btn g" onclick="openBooking('Rajmachi Twin Forts')">Book Trek · नोंदणी</button>
+          <button class="btn-icon" title="View High-Res" onclick="openLightbox('assets/images/rajmachi-starlight-skyscape.jpg')">⛶</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide" id="trail-03" data-index="2">
+      <div class="sn">03</div>
+      <div class="pf" onclick="openDrawer(2)">
+        
+        <img src="assets/images/kalsubai-dawn-summit.jpg" alt="Kalsubai Peak" loading="lazy">
+        <span class="pf-expand-badge">Explore 7 Photos · गॅलरी ↗</span>
+      </div>
+      <div class="tx">
+        <div class="tx-tag">HIGHEST PINNACLE IN MAHARASHTRA</div>
+        <h3>Kalsubai Peak<small>कळसूबाई शिखर · सह्याद्रीचे एव्हरेस्ट</small></h3>
+        <p>Standing on the highest peak in Maharashtra at 1,646 meters. Iron ladder chimneys, a summit shrine, and an unbroken ocean of clouds rolling in every direction as morning sunlight breaks across the Western Ghats.</p>
+        <dl>
+          <dt>Elevation · उंची</dt><dd>1,646 M</dd>
+          <dt>Coordinates · स्थान</dt><dd>19°36'01"N 73°42'38"E</dd>
+          <dt>Category · प्रकार</dt><dd>HIGH-ALTITUDE SUMMIT</dd>
+          <dt>Difficulty · काठिण्य</dt><dd>MODERATE</dd>
+          <dt>Season · सर्वोत्तम काळ</dt><dd>OCT — FEB</dd>
+          <dt>Transit · मार्ग</dt><dd>BARI VILLAGE, AKOLE</dd>
+        </dl>
+        <div class="actions">
+          <button class="btn btn-detail" onclick="openDrawer(2)">Explore Trail Details · संपूर्ण माहिती →</button>
+          <button class="btn g" onclick="openBooking('Kalsubai Peak')">Book Trek · नोंदणी</button>
+          <button class="btn-icon" title="View High-Res" onclick="openLightbox('assets/images/kalsubai-dawn-summit.jpg')">⛶</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide" id="trail-04" data-index="3">
+      <div class="sn">04</div>
+      <div class="pf" onclick="openDrawer(3)">
+        
+        <img src="assets/images/andharban-misty-forest.jpg" alt="Andharban Cloud Forest" loading="lazy">
+        <span class="pf-expand-badge">Explore 7 Photos · गॅलरी ↗</span>
+      </div>
+      <div class="tx">
+        <div class="tx-tag">PRIMEVAL TAMHINI RAINFOREST</div>
+        <h3>Andharban Cloud Forest<small>अंधारबन · घनदाट पर्जन्य अरण्य</small></h3>
+        <p>A dense corridor of primeval evergreen canopy where monsoon fog blocks out sunlight. A tranquil 13-kilometer descent along moss-clad basalt ridges, gushing streams, and timber crossings.</p>
+        <dl>
+          <dt>Elevation · उंची</dt><dd>650 M DESCENT</dd>
+          <dt>Coordinates · स्थान</dt><dd>18°27'44"N 73°26'12"E</dd>
+          <dt>Category · प्रकार</dt><dd>CLOUD FOREST DESCENT</dd>
+          <dt>Difficulty · काठिण्य</dt><dd>MODERATE</dd>
+          <dt>Season · सर्वोत्तम काळ</dt><dd>JUL — SEP</dd>
+          <dt>Transit · मार्ग</dt><dd>PIMPRI ⇄ BHIRA, TAMHINI</dd>
+        </dl>
+        <div class="actions">
+          <button class="btn btn-detail" onclick="openDrawer(3)">Explore Trail Details · संपूर्ण माहिती →</button>
+          <button class="btn g" onclick="openBooking('Andharban Cloud Forest')">Book Trek · नोंदणी</button>
+          <button class="btn-icon" title="View High-Res" onclick="openLightbox('assets/images/andharban-misty-forest.jpg')">⛶</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide" id="trail-05" data-index="4">
+      <div class="sn">05</div>
+      <div class="pf" onclick="openDrawer(4)">
+        
+        <img src="assets/images/devkund-waterfall-plunge.jpg" alt="Devkund Secret Waterfall" loading="lazy">
+        <span class="pf-expand-badge">Explore 7 Photos · गॅलरी ↗</span>
+      </div>
+      <div class="tx">
+        <div class="tx-tag">TURQUOISE JUNGLE LAGOON</div>
+        <h3>Devkund Secret Waterfall<small>देवकुंड · गुप्त निसर्ग कुंड</small></h3>
+        <p>Three mountain streams plunge into a secluded emerald lagoon deep within the Kundalika river basin. Dramatic monolithic cliff walls, chilled turquoise water, and deep forest serenity.</p>
+        <dl>
+          <dt>Elevation · उंची</dt><dd>180 M</dd>
+          <dt>Coordinates · स्थान</dt><dd>18°10'32"N 73°29'45"E</dd>
+          <dt>Category · प्रकार</dt><dd>SECRET CANYON PLUNGE</dd>
+          <dt>Difficulty · काठिण्य</dt><dd>EASY</dd>
+          <dt>Season · सर्वोत्तम काळ</dt><dd>JUN — SEP</dd>
+          <dt>Transit · मार्ग</dt><dd>BHIRA, RAIGAD</dd>
+        </dl>
+        <div class="actions">
+          <button class="btn btn-detail" onclick="openDrawer(4)">Explore Trail Details · संपूर्ण माहिती →</button>
+          <button class="btn g" onclick="openBooking('Devkund Secret Waterfall')">Book Trek · नोंदणी</button>
+          <button class="btn-icon" title="View High-Res" onclick="openLightbox('assets/images/devkund-waterfall-plunge.jpg')">⛶</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide" id="trail-06" data-index="5">
+      <div class="sn">06</div>
+      <div class="pf" onclick="openDrawer(5)">
+        
+        <img src="assets/images/lohagad-vinchu-kata.jpg" alt="Lohagad — Vinchu Kata" loading="lazy">
+        <span class="pf-expand-badge">Explore 7 Photos · गॅलरी ↗</span>
+      </div>
+      <div class="tx">
+        <div class="tx-tag">2,000-YEAR-OLD IRON CITADEL</div>
+        <h3>Lohagad — Vinchu Kata<small>लोहगड · विंचू काटा सुळका</small></h3>
+        <p>The Iron Fort of the Maratha Empire, accessed through four monumental stone gateways. The dramatic Vinchu Kata (Scorpion's Tail) spur stretches 1.5 km out into rolling cloud layers.</p>
+        <dl>
+          <dt>Elevation · उंची</dt><dd>1,033 M</dd>
+          <dt>Coordinates · स्थान</dt><dd>18°42'36"N 73°28'48"E</dd>
+          <dt>Category · प्रकार</dt><dd>FORTIFIED KNIFE-EDGE RIDGE</dd>
+          <dt>Difficulty · काठिण्य</dt><dd>EASY</dd>
+          <dt>Season · सर्वोत्तम काळ</dt><dd>JUN — FEB</dd>
+          <dt>Transit · मार्ग</dt><dd>LONAVALA ⇄ MALAVLI</dd>
+        </dl>
+        <div class="actions">
+          <button class="btn btn-detail" onclick="openDrawer(5)">Explore Trail Details · संपूर्ण माहिती →</button>
+          <button class="btn g" onclick="openBooking('Lohagad — Vinchu Kata')">Book Trek · नोंदणी</button>
+          <button class="btn-icon" title="View High-Res" onclick="openLightbox('assets/images/lohagad-vinchu-kata.jpg')">⛶</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide" id="trail-07" data-index="6">
+      <div class="sn">07</div>
+      <div class="pf" onclick="openDrawer(6)">
+        
+        <img src="assets/images/sinhagad-lion-fort.jpg" alt="Sinhagad Fort" loading="lazy">
+        <span class="pf-expand-badge">Explore 7 Photos · गॅलरी ↗</span>
+      </div>
+      <div class="tx">
+        <div class="tx-tag">THE LION'S GATEWAY</div>
+        <h3>Sinhagad Fort<small>सिंहगड · नरवीर तानाजी माळुसरे</small></h3>
+        <p>Perched on a sheer cliff where Tanaji Malusare fought the historic 1670 battle. Towering Kalyan Darwaja gate, mist-wrapped stone fortifications, and traditional hot pithla bhakri on the summit.</p>
+        <dl>
+          <dt>Elevation · उंची</dt><dd>1,312 M</dd>
+          <dt>Coordinates · स्थान</dt><dd>18°22'01"N 73°45'29"E</dd>
+          <dt>Category · प्रकार</dt><dd>HISTORIC BATTLE CITADEL</dd>
+          <dt>Difficulty · काठिण्य</dt><dd>EASY–MODERATE</dd>
+          <dt>Season · सर्वोत्तम काळ</dt><dd>JUN — FEB</dd>
+          <dt>Transit · मार्ग</dt><dd>HAVELI, PUNE</dd>
+        </dl>
+        <div class="actions">
+          <button class="btn btn-detail" onclick="openDrawer(6)">Explore Trail Details · संपूर्ण माहिती →</button>
+          <button class="btn g" onclick="openBooking('Sinhagad Fort')">Book Trek · नोंदणी</button>
+          <button class="btn-icon" title="View High-Res" onclick="openLightbox('assets/images/sinhagad-lion-fort.jpg')">⛶</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide" id="trail-08" data-index="7">
+      <div class="sn">08</div>
+      <div class="pf" onclick="openDrawer(7)">
+        
+        <img src="assets/images/hero-starry-mountain.jpg" alt="Sahyadri Starlight Ridge" loading="lazy">
+        <span class="pf-expand-badge">Explore 7 Photos · गॅलरी ↗</span>
+      </div>
+      <div class="tx">
+        <div class="tx-tag">CONTINENTAL DARK SKY SANCTUARY</div>
+        <h3>Sahyadri Starlight Ridge<small>सह्याद्री तारा कटक · खगोल शिबिर</small></h3>
+        <p>The Western Ghats ridgelines under the arching Milky Way. Pristine high-altitude Bortle 3 dark sky wilderness where ancient volcanic mountains touch the cosmos in deep astronomical stillness.</p>
+        <dl>
+          <dt>Elevation · उंची</dt><dd>1,400 M</dd>
+          <dt>Coordinates · स्थान</dt><dd>19°05'N 73°38'E</dd>
+          <dt>Category · प्रकार</dt><dd>CELESTIAL HIGH-ALTITUDE BIVOUAC</dd>
+          <dt>Difficulty · काठिण्य</dt><dd>MODERATE</dd>
+          <dt>Season · सर्वोत्तम काळ</dt><dd>NOV — MAY (NEW MOON)</dd>
+          <dt>Transit · मार्ग</dt><dd>CONTINENTAL DIVIDE</dd>
+        </dl>
+        <div class="actions">
+          <button class="btn btn-detail" onclick="openDrawer(7)">Explore Trail Details · संपूर्ण माहिती →</button>
+          <button class="btn g" onclick="openBooking('Sahyadri Starlight Ridge')">Book Trek · नोंदणी</button>
+          <button class="btn-icon" title="View High-Res" onclick="openLightbox('assets/images/hero-starry-mountain.jpg')">⛶</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide" id="trail-09" data-index="8">
+      <div class="sn">09</div>
+      <div class="pf" onclick="openDrawer(8)">
+        <span class="badge-new">NEW TREK</span>
+        <img src="assets/images/trail-kalavantin-durg.jpg" alt="Prabalgad & Kalavantin Durg" loading="lazy">
+        <span class="pf-expand-badge">Explore 7 Photos · गॅलरी ↗</span>
+      </div>
+      <div class="tx">
+        <div class="tx-tag">THE NEEDLE OF HEAVEN</div>
+        <h3>Prabalgad & Kalavantin Durg<small>कलावंतीण दुर्ग · सुळका प्रस्तर</small></h3>
+        <p>Known as the Climb to Heaven — vertiginous 80-degree rock-cut steps carved directly into a 2,300-foot sheer volcanic needle. Fiery sunset rays illuminate emerald valleys and neighboring Prabalgad fortress in dramatic contrast.</p>
+        <dl>
+          <dt>Elevation · उंची</dt><dd>700 M</dd>
+          <dt>Coordinates · स्थान</dt><dd>18°58'36"N 73°13'08"E</dd>
+          <dt>Category · प्रकार</dt><dd>VOLCANIC NEEDLE PINNACLE</dd>
+          <dt>Difficulty · काठिण्य</dt><dd>CHALLENGING</dd>
+          <dt>Season · सर्वोत्तम काळ</dt><dd>OCT — MAR</dd>
+          <dt>Transit · मार्ग</dt><dd>PANVEL (MUMBAI SUBURB)</dd>
+        </dl>
+        <div class="actions">
+          <button class="btn btn-detail" onclick="openDrawer(8)">Explore Trail Details · संपूर्ण माहिती →</button>
+          <button class="btn g" onclick="openBooking('Prabalgad & Kalavantin Durg')">Book Trek · नोंदणी</button>
+          <button class="btn-icon" title="View High-Res" onclick="openLightbox('assets/images/trail-kalavantin-durg.jpg')">⛶</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide" id="trail-10" data-index="9">
+      <div class="sn">10</div>
+      <div class="pf" onclick="openDrawer(9)">
+        <span class="badge-new">NEW TREK</span>
+        <img src="assets/images/trail-matheran-garbett.jpg" alt="Matheran — Garbett Plateau" loading="lazy">
+        <span class="pf-expand-badge">Explore 7 Photos · गॅलरी ↗</span>
+      </div>
+      <div class="tx">
+        <div class="tx-tag">KNIFE-EDGE CLOUD WALK</div>
+        <h3>Matheran — Garbett Plateau<small>माथेरान · गारबेट पठार</small></h3>
+        <p>A breathtaking knife-edge walk high above the clouds. Red laterite mountain trail climbing from Bhivpuri waterfalls up to the windblown Garbett Point, looking out over rolling monsoon valleys and emerald mist.</p>
+        <dl>
+          <dt>Elevation · उंची</dt><dd>800 M</dd>
+          <dt>Coordinates · स्थान</dt><dd>18°59'12"N 73°19'35E</dd>
+          <dt>Category · प्रकार</dt><dd>CLOUD RIDGE WALK</dd>
+          <dt>Difficulty · काठिण्य</dt><dd>MODERATE</dd>
+          <dt>Season · सर्वोत्तम काळ</dt><dd>JUL — FEB</dd>
+          <dt>Transit · मार्ग</dt><dd>BHIVPURI ⇄ MATHERAN</dd>
+        </dl>
+        <div class="actions">
+          <button class="btn btn-detail" onclick="openDrawer(9)">Explore Trail Details · संपूर्ण माहिती →</button>
+          <button class="btn g" onclick="openBooking('Matheran — Garbett Plateau')">Book Trek · नोंदणी</button>
+          <button class="btn-icon" title="View High-Res" onclick="openLightbox('assets/images/trail-matheran-garbett.jpg')">⛶</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide" id="trail-11" data-index="10">
+      <div class="sn">11</div>
+      <div class="pf" onclick="openDrawer(10)">
+        <span class="badge-new">NEW TREK</span>
+        <img src="assets/images/trail-torna-fort.jpg" alt="Torna Fort — Prachandagad" loading="lazy">
+        <span class="pf-expand-badge">Explore 7 Photos · गॅलरी ↗</span>
+      </div>
+      <div class="tx">
+        <div class="tx-tag">FIRST CONQUEST OF SWARAJYA</div>
+        <h3>Torna Fort — Prachandagad<small>तोरणा दुर्ग · प्रचंडगड</small></h3>
+        <p>The highest fort in Pune district, captured by Chhatrapati Shivaji Maharaj at age 16. Famous for the immense Budhla Machi ridge and wildflower ramparts glowing in deep gold and crimson sunset light.</p>
+        <dl>
+          <dt>Elevation · उंची</dt><dd>1,403 M</dd>
+          <dt>Coordinates · स्थान</dt><dd>18°16'33"N 73°37'02"E</dd>
+          <dt>Category · प्रकार</dt><dd>COLOSSAL MOUNTAIN CITADEL</dd>
+          <dt>Difficulty · काठिण्य</dt><dd>CHALLENGING</dd>
+          <dt>Season · सर्वोत्तम काळ</dt><dd>SEP — FEB</dd>
+          <dt>Transit · मार्ग</dt><dd>VELHE, PUNE</dd>
+        </dl>
+        <div class="actions">
+          <button class="btn btn-detail" onclick="openDrawer(10)">Explore Trail Details · संपूर्ण माहिती →</button>
+          <button class="btn g" onclick="openBooking('Torna Fort — Prachandagad')">Book Trek · नोंदणी</button>
+          <button class="btn-icon" title="View High-Res" onclick="openLightbox('assets/images/trail-torna-fort.jpg')">⛶</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide" id="trail-12" data-index="11">
+      <div class="sn">12</div>
+      <div class="pf" onclick="openDrawer(11)">
+        <span class="badge-new">NEW TREK</span>
+        <img src="assets/images/trail-raigad-fort.jpg" alt="Raigad Fort — Capital Bastion" loading="lazy">
+        <span class="pf-expand-badge">Explore 7 Photos · गॅलरी ↗</span>
+      </div>
+      <div class="tx">
+        <div class="tx-tag">SOVEREIGN MARATHA CAPITAL</div>
+        <h3>Raigad Fort — Capital Bastion<small>रायगड · दुर्गराज राजधानी</small></h3>
+        <p>The sovereign capital of the Maratha Empire. Imposing Maha Darwaja stone gateway, vertical basalt battlements, cascading seasonal waterfalls, and the sacred samadhi monument in golden sunrise glory.</p>
+        <dl>
+          <dt>Elevation · उंची</dt><dd>820 M</dd>
+          <dt>Coordinates · स्थान</dt><dd>18°14'09"N 73°26'30"E</dd>
+          <dt>Category · प्रकार</dt><dd>ROYAL CAPITAL FORTRESS</dd>
+          <dt>Difficulty · काठिण्य</dt><dd>MODERATE</dd>
+          <dt>Season · सर्वोत्तम काळ</dt><dd>OCT — MAR</dd>
+          <dt>Transit · मार्ग</dt><dd>MAHAD, RAIGAD</dd>
+        </dl>
+        <div class="actions">
+          <button class="btn btn-detail" onclick="openDrawer(11)">Explore Trail Details · संपूर्ण माहिती →</button>
+          <button class="btn g" onclick="openBooking('Raigad Fort — Capital Bastion')">Book Trek · नोंदणी</button>
+          <button class="btn-icon" title="View High-Res" onclick="openLightbox('assets/images/trail-raigad-fort.jpg')">⛶</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide" id="trail-13" data-index="12">
+      <div class="sn">13</div>
+      <div class="pf" onclick="openDrawer(12)">
+        <span class="badge-new">NEW TREK</span>
+        <img src="assets/images/trail-visapur-waterfall.jpg" alt="Visapur Fort — Waterfall Staircase" loading="lazy">
+        <span class="pf-expand-badge">Explore 7 Photos · गॅलरी ↗</span>
+      </div>
+      <div class="tx">
+        <div class="tx-tag">THE MONSOON WATERFALL CLIMB</div>
+        <h3>Visapur Fort — Waterfall Staircase<small>विसापूर · धबधबा पायरिया दुर्ग</small></h3>
+        <p>Famous for the exhilarating monsoon waterfall climb where trekkers wade up ancient stone stairs carved through gushing mountain streams, arriving at massive fortress ramparts above Lohagad.</p>
+        <dl>
+          <dt>Elevation · उंची</dt><dd>1,084 M</dd>
+          <dt>Coordinates · स्थान</dt><dd>18°43'20"N 73°29'30"E</dd>
+          <dt>Category · प्रकार</dt><dd>WATERFALL STAIRCASE TREK</dd>
+          <dt>Difficulty · काठिण्य</dt><dd>MODERATE</dd>
+          <dt>Season · सर्वोत्तम काळ</dt><dd>JUN — FEB (PRIME JUL–AUG)</dd>
+          <dt>Transit · मार्ग</dt><dd>MALAVLI ⇄ LONAVALA</dd>
+        </dl>
+        <div class="actions">
+          <button class="btn btn-detail" onclick="openDrawer(12)">Explore Trail Details · संपूर्ण माहिती →</button>
+          <button class="btn g" onclick="openBooking('Visapur Fort — Waterfall Staircase')">Book Trek · नोंदणी</button>
+          <button class="btn-icon" title="View High-Res" onclick="openLightbox('assets/images/trail-visapur-waterfall.jpg')">⛶</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- EXTRAS BELOW 13 SLIDES -->
+    <div class="trail-extras">
+      <div class="calc-card" id="plan">
+        <h4>Squad Pricing Calculator · दर पत्रक</h4>
+        <p style="margin-bottom:16px;font-size:12px;color:var(--mut)">Curated private batches. All permits, certified leads, and authentic village meals included.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:20px">
+          <div>
+            <label style="font-size:10px;text-transform:uppercase">Select Summit</label>
+            <select id="calc-summit" style="width:100%;padding:8px;margin-top:4px;font-family:var(--mono)">
+              <option value="4200">Harishchandragad (₹4,200/head)</option>
+              <option value="3600">Rajmachi Starlight Camp (₹3,600/head)</option>
+              <option value="3800">Kalsubai Sunrise Ladder (₹3,800/head)</option>
+              <option value="3200">Andharban Cloud Forest (₹3,200/head)</option>
+              <option value="2800">Devkund Secret Waterfall (₹2,800/head)</option>
+              <option value="2400">Lohagad & Vinchu Kata (₹2,400/head)</option>
+              <option value="2200">Sinhagad Lion Citadel (₹2,200/head)</option>
+              <option value="4500">Continental Starlight Ridge (₹4,500/head)</option>
+              <option value="3400">Prabalgad & Kalavantin Durg (₹3,400/head)</option>
+              <option value="2900">Matheran Garbett Walk (₹2,900/head)</option>
+              <option value="3900">Torna Fort Prachandagad (₹3,900/head)</option>
+              <option value="3500">Raigad Fort Capital (₹3,500/head)</option>
+              <option value="2700">Visapur Waterfall Stairs (₹2,700/head)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:10px;text-transform:uppercase">Explorers Count (1 to 10)</label>
+            <input type="number" id="calc-count" min="1" max="10" value="4" style="width:100%;padding:8px;margin-top:4px;font-family:var(--mono)" oninput="updatePrice()">
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:flex-end">
+            <span style="font-size:10px;color:var(--mut);text-transform:uppercase">Total Estimated Cost</span>
+            <span id="calc-total" style="font-size:24px;font-weight:700;color:var(--em)">₹12,960 <small style="font-size:11px;color:var(--sf)">(10% Squad Discount Applied)</small></span>
+          </div>
+        </div>
+        <button class="btn" onclick="openBooking('Calculated Expedition')">Book Squad Batch · नोंदणी करा</button>
+      </div>
+
+      <footer style="border-top:1px solid var(--ln);padding-top:30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:11px;color:var(--mut)">
+        <div>॥ सह्याद्री संवर्धन संघ ॥ Kaivalya Sahyadri Collective · Mumbai ⇄ Pune Corridor</div>
+        <div style="display:flex;gap:16px">
+          <a href="#page-hero" onclick="switchPage('hero')" style="color:inherit">Horizon</a>
+          <a href="#page-guide" onclick="switchPage('guide')" style="color:inherit">Guide</a>
+          <a href="https://wa.me/917410123901" target="_blank" style="color:var(--em);font-weight:700">WhatsApp: +91 74101 23901</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- FLOATING RIGHT RAIL (MIA KWAN EXACT PATTERN) -->
+  <aside class="rail" id="trails-rail">
+      <a class="rail-item" href="#trail-01" data-target="trail-01" data-index="0" title="Harishchandragad — Konkan Kada">
+        <span class="rail-num">01</span>
+        <div class="rail-thumb"><img src="assets/images/harishchandragad-konkan-kada.jpg" alt="Harishchandragad — Konkan Kada"></div>
+      </a>
+      <a class="rail-item" href="#trail-02" data-target="trail-02" data-index="1" title="Rajmachi Twin Forts">
+        <span class="rail-num">02</span>
+        <div class="rail-thumb"><img src="assets/images/rajmachi-starlight-skyscape.jpg" alt="Rajmachi Twin Forts"></div>
+      </a>
+      <a class="rail-item" href="#trail-03" data-target="trail-03" data-index="2" title="Kalsubai Peak">
+        <span class="rail-num">03</span>
+        <div class="rail-thumb"><img src="assets/images/kalsubai-dawn-summit.jpg" alt="Kalsubai Peak"></div>
+      </a>
+      <a class="rail-item" href="#trail-04" data-target="trail-04" data-index="3" title="Andharban Cloud Forest">
+        <span class="rail-num">04</span>
+        <div class="rail-thumb"><img src="assets/images/andharban-misty-forest.jpg" alt="Andharban Cloud Forest"></div>
+      </a>
+      <a class="rail-item" href="#trail-05" data-target="trail-05" data-index="4" title="Devkund Secret Waterfall">
+        <span class="rail-num">05</span>
+        <div class="rail-thumb"><img src="assets/images/devkund-waterfall-plunge.jpg" alt="Devkund Secret Waterfall"></div>
+      </a>
+      <a class="rail-item" href="#trail-06" data-target="trail-06" data-index="5" title="Lohagad — Vinchu Kata">
+        <span class="rail-num">06</span>
+        <div class="rail-thumb"><img src="assets/images/lohagad-vinchu-kata.jpg" alt="Lohagad — Vinchu Kata"></div>
+      </a>
+      <a class="rail-item" href="#trail-07" data-target="trail-07" data-index="6" title="Sinhagad Fort">
+        <span class="rail-num">07</span>
+        <div class="rail-thumb"><img src="assets/images/sinhagad-lion-fort.jpg" alt="Sinhagad Fort"></div>
+      </a>
+      <a class="rail-item" href="#trail-08" data-target="trail-08" data-index="7" title="Sahyadri Starlight Ridge">
+        <span class="rail-num">08</span>
+        <div class="rail-thumb"><img src="assets/images/hero-starry-mountain.jpg" alt="Sahyadri Starlight Ridge"></div>
+      </a>
+      <a class="rail-item" href="#trail-09" data-target="trail-09" data-index="8" title="Prabalgad & Kalavantin Durg">
+        <span class="rail-num">09</span>
+        <div class="rail-thumb"><img src="assets/images/trail-kalavantin-durg.jpg" alt="Prabalgad & Kalavantin Durg"></div>
+      </a>
+      <a class="rail-item" href="#trail-10" data-target="trail-10" data-index="9" title="Matheran — Garbett Plateau">
+        <span class="rail-num">10</span>
+        <div class="rail-thumb"><img src="assets/images/trail-matheran-garbett.jpg" alt="Matheran — Garbett Plateau"></div>
+      </a>
+      <a class="rail-item" href="#trail-11" data-target="trail-11" data-index="10" title="Torna Fort — Prachandagad">
+        <span class="rail-num">11</span>
+        <div class="rail-thumb"><img src="assets/images/trail-torna-fort.jpg" alt="Torna Fort — Prachandagad"></div>
+      </a>
+      <a class="rail-item" href="#trail-12" data-target="trail-12" data-index="11" title="Raigad Fort — Capital Bastion">
+        <span class="rail-num">12</span>
+        <div class="rail-thumb"><img src="assets/images/trail-raigad-fort.jpg" alt="Raigad Fort — Capital Bastion"></div>
+      </a>
+      <a class="rail-item" href="#trail-13" data-target="trail-13" data-index="12" title="Visapur Fort — Waterfall Staircase">
+        <span class="rail-num">13</span>
+        <div class="rail-thumb"><img src="assets/images/trail-visapur-waterfall.jpg" alt="Visapur Fort — Waterfall Staircase"></div>
+      </a>
+  </aside>
+
+  <!-- MIA KWAN BOTTOM-LEFT CORNER PAGINATION -->
+  <div class="corner-pagination">
+    <a href="#trails-scroll-wrap" class="top-jump" title="Back to Top" onclick="scrollToSlide(0)">↑</a>
+    <span id="corner-counter">01 / 13</span>
+    <button title="Previous Slide" onclick="prevSlide()">‹</button>
+    <button title="Next Slide" onclick="nextSlide()">›</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     EXPEDITION DRAWER (#dt) — COMPREHENSIVE TRAIL INFORMATION
+     ============================================================ -->
+<div id="dt">
+  <div class="drawer-top-bar">
+    <button class="btn g" onclick="closeDrawer()">← Back to Trails</button>
+    <div style="text-align:center">
+      <h4 id="dt-top-title" style="font:400 18px var(--serif)">Harishchandragad</h4>
+      <small id="dt-top-dev" style="color:var(--emd);font-size:12px">हरिश्चंद्रगड · कोकणकडा</small>
+    </div>
+    <div class="drawer-top-nav">
+      <button class="btn g" onclick="prevDrawer()">← Prev</button>
+      <button class="btn g" onclick="nextDrawer()">Next →</button>
+      <button class="btn" id="dt-book-btn" onclick="bookFromDrawer()">Book Trail · नोंदणी</button>
+      <button class="btn-icon" onclick="closeDrawer()">✕</button>
+    </div>
+  </div>
+
+  <div class="dg">
+    <!-- LEFT: EDITORIAL MASONRY GALLERY (7 PHOTOS) -->
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="font-size:11px;color:var(--mut);letter-spacing:.12em;text-transform:uppercase">EXPEDITION GALLERY (7 HIGH-RES PHOTOS)</span>
+        <span style="font-size:10px;color:var(--em)">* Click any photo to view full-res</span>
+      </div>
+      <div class="gallery-grid" id="dt-gallery"></div>
+    </div>
+
+    <!-- RIGHT: STICKY METADATA PANEL -->
+    <div class="di">
+      <div class="di-tag" id="dt-tag">6TH CENTURY KALACHURI BASTION</div>
+      <h3 id="dt-h3">Harishchandragad<small id="dt-dev">हरिश्चंद्रगड</small></h3>
+      <p id="dt-desc"></p>
+      <dl id="dt-specs"></dl>
+      <div class="di-actions">
+        <button class="btn" onclick="bookFromDrawer()">Book This Trail · नोंदणी करा</button>
+        <button class="btn g" onclick="prevDrawer()">← Prev</button>
+        <button class="btn g" onclick="nextDrawer()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-COLUMN DEEP EXPEDITION BRIEFING -->
+  <div class="dx2">
+    <div>
+      <h5>The Story <small>कथा व इतिहास</small></h5>
+      <p id="dt-story"></p>
+      <h5 style="margin-top:20px">Difficulty Grade <small>काठिण्य स्तर</small></h5>
+      <div class="dm" id="dt-diff-meter"></div>
+      <h5 style="margin-top:16px">GPS Coordinates <small>स्थान</small></h5>
+      <p id="dt-coords" style="font-family:var(--mono);color:var(--em)"></p>
+    </div>
+    <div>
+      <h5>The Route & Schedule <small>मार्ग व वेळापत्रक</small></h5>
+      <ol id="dt-route"></ol>
+      <p style="margin-top:12px;color:var(--mut);font-size:11px">* Timings flex gently with season and weather conditions.</p>
+    </div>
+    <div>
+      <h5>Key Highlights <small>वैशिष्ट्ये</small></h5>
+      <ul id="dt-highlights"></ul>
+      <h5 style="margin-top:24px">Carry Checklist <small>आवश्यक सामान</small></h5>
+      <p id="dt-carry"></p>
+    </div>
+  </div>
+
+  <!-- CONTINUE THE WALK (EXPLORING OTHER TRAILS) -->
+  <div class="cw">
+    <h5>Continue the Walk <small>इतर शिखरे व दुर्ग</small></h5>
+    <div class="cw-grid" id="dt-continue-grid"></div>
+  </div>
+</div>
+
+<!-- LIGHTBOX MODAL (#lb) -->
+<div id="lb" onclick="closeLightbox()">
+  <img id="lb-img" src="" alt="Full-res preview">
+</div>
+
+<!-- BOOKING MODAL (#book-modal) -->
+<div id="book-modal">
+  <div class="bm-card">
+    <div style="display:flex;justify-content:space-between;align-items:start">
+      <h3>Expedition Dispatch</h3>
+      <button onclick="closeBooking()" style="background:none;border:none;font-size:20px;cursor:pointer">✕</button>
+    </div>
+    <p>Direct WhatsApp reservation line with Kaivalya Sahyadri lead coordinator.</p>
+    <div class="form-grp">
+      <label>Select Summit / Trail</label>
+      <select id="bm-summit">
+        <option>Harishchandragad — Konkan Kada</option>
+        <option>Rajmachi Twin Forts</option>
+        <option>Kalsubai Peak</option>
+        <option>Andharban Cloud Forest</option>
+        <option>Devkund Secret Waterfall</option>
+        <option>Lohagad — Vinchu Kata</option>
+        <option>Sinhagad Fort</option>
+        <option>Sahyadri Starlight Ridge</option>
+        <option>Prabalgad & Kalavantin Durg</option>
+        <option>Matheran — Garbett Plateau</option>
+        <option>Torna Fort — Prachandagad</option>
+        <option>Raigad Fort — Capital Bastion</option>
+        <option>Visapur Fort — Waterfall Staircase</option>
+      </select>
+    </div>
+    <div class="form-grp">
+      <label>Your Full Name</label>
+      <input type="text" id="bm-name" placeholder="e.g. Rahul Patil">
+    </div>
+    <div class="form-grp">
+      <label>WhatsApp Contact Number</label>
+      <input type="tel" id="bm-phone" placeholder="e.g. +91 98765 43210">
+    </div>
+    <div class="form-grp">
+      <label>Preferred Date / Weekend</label>
+      <input type="text" id="bm-date" placeholder="e.g. Next Saturday / 14th Dec">
+    </div>
+    <div class="form-grp">
+      <label>Batch Size (1 to 10)</label>
+      <input type="number" id="bm-party" min="1" max="10" value="2">
+    </div>
+    <button class="btn" style="width:100%;justify-content:center;margin-top:10px" onclick="sendBooking()">Proceed to WhatsApp Dispatch →</button>
+  </div>
+</div>
+
+<!-- SCRIPT ENGINES -->
+<script>
+const TRAILS = [{"num": "01", "slug": "harishchandragad", "name": "Harishchandragad \u2014 Konkan Kada", "devanagari": "\u0939\u0930\u093f\u0936\u094d\u091a\u0902\u0926\u094d\u0930\u0917\u0921 \u00b7 \u0915\u094b\u0915\u0923\u0915\u0921\u093e", "tag": "6TH CENTURY KALACHURI BASTION", "category": "HIGH CLIFF OVERHANG", "elevation": "1,424 M", "coordinates": "19\u00b023'18\"N 73\u00b046'33\"E", "difficulty": "CHALLENGING", "dif_level": 4, "duration": "2 DAYS \u00b7 1 NIGHT", "season": "OCT \u2014 FEB", "reach": "MUMBAI / PUNE VIA IGATPURI", "group": "MAX 10 EXPLORERS", "includes": "Certified Mountain Guide, Forest Permits, Traditional Village Meals, Camping Gear", "image": "assets/images/harishchandragad-konkan-kada.jpg", "isNew": false, "desc": "Standing at the edge of the legendary Konkan Kada semicircular vertical overhang dropping 500 meters into the Konkan valley. At sunrise, clouds fill the valley floor creating an infinite sea of rolling white mist beneath your feet.", "story": "A fort of the Malshej range with roots in the 6th century Kalachuri dynasty. Its ancient Harishchandreshwar temple and the Kedareshwar cave sit back from Konkan Kada, a concave basalt cliff that overhangs the coastal plain far below. On the right morning, cloud fills the valley beneath your boots, and lucky trekkers witness the circular rainbow Brocken spectre.", "highlights": ["Konkan Kada at sunrise \u2014 500m sheer vertical overhang cloud inversion", "Kedareshwar cave with its sacred single pillar in mountain pool", "Taramati peak summit ridge offering 360\u00b0 views across Malshej Ghat", "Starlight bivouac under pristine Bortle Class 3 night sky"], "route": [["Day 1 05:00", "Early pickup from Mumbai/Pune, scenic drive via Kalyan/Igatpuri"], ["Day 1 10:30", "Trailhead briefing at Pachnai village, gentle ascent along streams"], ["Day 1 14:00", "Arrival at Harishchandreshwar temple plateau, village lunch"], ["Day 1 17:30", "Sunset walk to Konkan Kada cliff face, evening tea"], ["Day 2 05:30", "Pre-dawn walk to cliff edge for cloud inversion sunrise"], ["Day 2 09:30", "Hearty Maharashtrian breakfast, descend via Pachnai, drive back"]], "carry": "High-traction trekking shoes, warm windproof layers (plateau drops to 8\u00b0C at night), headlamp with spare batteries, 2.5L water bottle, personal first-aid kit."}, {"num": "02", "slug": "rajmachi", "name": "Rajmachi Twin Forts", "devanagari": "\u0930\u093e\u091c\u092e\u093e\u091a\u0940 \u00b7 \u0936\u094d\u0930\u0940\u0935\u0930\u094d\u0927\u0928 \u0935 \u092e\u0928\u0930\u0902\u091c\u0928", "tag": "BOR GHAT STARLIGHT CITADELS", "category": "TWIN BASTION & NIGHT CAMP", "elevation": "826 M", "coordinates": "18\u00b049'33\"N 73\u00b023'44\"E", "difficulty": "EASY\u2013MODERATE", "dif_level": 2, "duration": "2 DAYS \u00b7 1 NIGHT", "season": "OCT \u2014 MAY (FIREFLIES IN JUN)", "reach": "LONAVALA \u21c4 KHANDALA", "group": "MAX 10 EXPLORERS", "includes": "Mountain Guide, Forest Permits, Udhewadi Homestay Meals, Stargazing Briefing", "image": "assets/images/rajmachi-starlight-skyscape.jpg", "isNew": false, "desc": "Twin fortified citadels Shrivardhan and Manaranjan overlooking the ancient Bor Ghat trade corridor. Ancient stone ramparts under an unfiltered Milky Way sky with Bortle Class 3 night sky quality.", "story": "Shrivardhan and Manaranjan are twin forts that once watched the Bor Ghat trade route between the Konkan and the Deccan. Between them sits Udhewadi village, where local families cook rustic wood-fired meals for visitors. In the first weeks of monsoon, the entire forest twinkles with millions of bioluminescent fireflies.", "highlights": ["Both fort summits (Shrivardhan & Manaranjan) conquered in one trip", "Authentic village homestay meals cooked with local wood-fire", "Bortle-3 dark skies for dramatic Milky Way astrophotography", "Ancient water cisterns and Maratha ramparts over Bor Ghat"], "route": [["Day 1 14:00", "Pickup at Lonavala station, scenic forest drive to Udhewadi base"], ["Day 1 16:30", "Ascend Shrivardhan citadel for sunset over Bor Ghat canyon"], ["Day 1 20:00", "Pithla bhakri dinner in village, astronomical stargazing session"], ["Day 2 06:00", "Sunrise climb to Manaranjan fort, morning mist in valley"], ["Day 2 09:30", "Village breakfast with fresh poha and chai, return to Lonavala"]], "carry": "Sturdy footwear, headlamp with spare batteries, sleeping liner or light sleeping bag, mosquito repellent, power bank, 2L hydration pack."}, {"num": "03", "slug": "kalsubai", "name": "Kalsubai Peak", "devanagari": "\u0915\u0933\u0938\u0942\u092c\u093e\u0908 \u0936\u093f\u0916\u0930 \u00b7 \u0938\u0939\u094d\u092f\u093e\u0926\u094d\u0930\u0940\u091a\u0947 \u090f\u0935\u094d\u0939\u0930\u0947\u0938\u094d\u091f", "tag": "HIGHEST PINNACLE IN MAHARASHTRA", "category": "HIGH-ALTITUDE SUMMIT", "elevation": "1,646 M", "coordinates": "19\u00b036'01\"N 73\u00b042'38\"E", "difficulty": "MODERATE", "dif_level": 3, "duration": "1 DAY \u00b7 PRE-DAWN SUMMIT", "season": "OCT \u2014 FEB", "reach": "BARI VILLAGE, AKOLE", "group": "MAX 10 EXPLORERS", "includes": "Certified Guide, Safety Harness Spotting, Breakfast at Summit, Village Lunch", "image": "assets/images/kalsubai-dawn-summit.jpg", "isNew": false, "desc": "Standing on the highest peak in Maharashtra at 1,646 meters. Iron ladder chimneys, a summit shrine, and an unbroken ocean of clouds rolling in every direction as morning sunlight breaks across the Western Ghats.", "story": "At 1,646 m this is the supreme point in Maharashtra, nestled inside the Kalsubai Harishchandragad Wildlife Sanctuary. The trail from Bari village climbs four iron ladders bolted into vertical rock chimneys and ends at a small shrine to Goddess Kalsubai, with the Bhandardara reservoir laid out like a jewel below.", "highlights": ["Four iron ladders bolted into vertical rock chimneys on the ascent", "Historic summit shrine dedicated to the folk deity Goddess Kalsubai", "Sunrise above a rolling ocean of clouds with Bhandardara below", "Panoramic views of Alang, Madan, Kulang, and Ratangad forts"], "route": [["02:30", "Night arrival at base village Bari, gear check and herbal tea"], ["03:15", "Torchlight climb begins through temple path and lower terraces"], ["05:45", "Scale the 4 steel ladder sections as sky turns royal purple"], ["06:15", "Reach 1,646 M summit for sunrise above cloud ocean, breakfast"], ["08:30", "Begin controlled descent with panoramic morning views"], ["11:30", "Hot village thali lunch at Bari, afternoon rest and return"]], "carry": "Headlamp with 200+ lumens, grippy hiking boots, trekking gloves for steel ladders, windbreaker jacket, energy electrolytes, 3L water."}, {"num": "04", "slug": "andharban", "name": "Andharban Cloud Forest", "devanagari": "\u0905\u0902\u0927\u093e\u0930\u092c\u0928 \u00b7 \u0918\u0928\u0926\u093e\u091f \u092a\u0930\u094d\u091c\u0928\u094d\u092f \u0905\u0930\u0923\u094d\u092f", "tag": "PRIMEVAL TAMHINI RAINFOREST", "category": "CLOUD FOREST DESCENT", "elevation": "650 M DESCENT", "coordinates": "18\u00b027'44\"N 73\u00b026'12\"E", "difficulty": "MODERATE", "dif_level": 3, "duration": "1 FULL DAY", "season": "JUL \u2014 SEP", "reach": "PIMPRI \u21c4 BHIRA, TAMHINI", "group": "MAX 10 EXPLORERS", "includes": "Forest Permits, Experienced Jungle Guide, Trail Energy Snacks, Village Lunch", "image": "assets/images/andharban-misty-forest.jpg", "isNew": false, "desc": "A dense corridor of primeval evergreen canopy where monsoon fog blocks out sunlight. A tranquil 13-kilometer descent along moss-clad basalt ridges, gushing streams, and timber crossings.", "story": "Andhar means dark and ban means forest. The canopy is so dense that midday feels like dusk, and the trail is a long slow descent through moss, ferns, mountain streams, and log bridges. Best in the rains, when the entire forest hums with rushing water and ancient stillness.", "highlights": ["Deep evergreen jungle canopy with ancient moss-covered trees", "Multiple stream crossings, gushing waterfalls, and log footbridges", "Breathtaking cliffside view of Kundalika valley and Bhira reservoir", "Total phone-free quiet and UNESCO Western Ghats biodiversity"], "route": [["06:00", "Early pickup from Pune/Mumbai, drive to Pimpri trailhead in Tamhini"], ["08:00", "Safety briefing, enter the mist-cloaked cloud forest"], ["11:00", "Midpoint stream crossing, packed organic trail snacks beside cascades"], ["13:30", "Break out onto scenic Hirdi plateau, panoramic views of Kundalika"], ["15:30", "Complete descent to Bhira village, change into dry clothes, hot lunch"]], "carry": "100% waterproof daypack, quick-dry trail clothes, spare dry clothes and socks, high-traction wet-rock shoes, leech protection socks."}, {"num": "05", "slug": "devkund", "name": "Devkund Secret Waterfall", "devanagari": "\u0926\u0947\u0935\u0915\u0941\u0902\u0921 \u00b7 \u0917\u0941\u092a\u094d\u0924 \u0928\u093f\u0938\u0930\u094d\u0917 \u0915\u0941\u0902\u0921", "tag": "TURQUOISE JUNGLE LAGOON", "category": "SECRET CANYON PLUNGE", "elevation": "180 M", "coordinates": "18\u00b010'32\"N 73\u00b029'45\"E", "difficulty": "EASY", "dif_level": 1, "duration": "1 DAY", "season": "JUN \u2014 SEP", "reach": "BHIRA, RAIGAD", "group": "MAX 10 EXPLORERS", "includes": "Local Guide, River Crossing Escort, Life Vest Spotting, Homecooked Konkani Lunch", "image": "assets/images/devkund-waterfall-plunge.jpg", "isNew": false, "desc": "Three mountain streams plunge into a secluded emerald lagoon deep within the Kundalika river basin. Dramatic monolithic cliff walls, chilled turquoise water, and deep forest serenity.", "story": "Near Bhira in Raigad, a roaring waterfall drops into a natural green-blue amphitheater pool at the end of an easy jungle trek. Revered as the 'Pond of the Gods', the water is cool and serene, but seasonal flows demand respectful guided safety around the deep plunge zone.", "highlights": ["Hidden canyon amphitheater with triple-stream plunge pool", "Turquoise crystal water surrounded by volcanic basalt amphitheater", "Gentle jungle path along Kundalika river suitable for first-timers", "Authentic rural Konkani village meals prepared with fresh ingredients"], "route": [["06:30", "Meet and greet, drive along Khopoli-Pali road to Bhira base village"], ["09:00", "Gentle trek begins across Kundalika riverbanks and forest patches"], ["11:00", "Enter the canyon and arrive at the roaring Devkund basin"], ["12:30", "Guided relaxation by the shore with safety gear, photography"], ["14:00", "Return trek to Bhira, sumptuous traditional meal with local spices"]], "carry": "Water sandals or hiking shoes with water drainage, quick-dry clothes, waterproof phone pouch, personal towel, change of clothes in vehicle."}, {"num": "06", "slug": "lohagad", "name": "Lohagad \u2014 Vinchu Kata", "devanagari": "\u0932\u094b\u0939\u0917\u0921 \u00b7 \u0935\u093f\u0902\u091a\u0942 \u0915\u093e\u091f\u093e \u0938\u0941\u0933\u0915\u093e", "tag": "2,000-YEAR-OLD IRON CITADEL", "category": "FORTIFIED KNIFE-EDGE RIDGE", "elevation": "1,033 M", "coordinates": "18\u00b042'36\"N 73\u00b028'48\"E", "difficulty": "EASY", "dif_level": 1, "duration": "1 DAY", "season": "JUN \u2014 FEB", "reach": "LONAVALA \u21c4 MALAVLI", "group": "MAX 10 EXPLORERS", "includes": "Heritage Historian Guide, Fort Entry Permits, Traditional Lunch, Photography Walk", "image": "assets/images/lohagad-vinchu-kata.jpg", "isNew": false, "desc": "The Iron Fort of the Maratha Empire, accessed through four monumental stone gateways. The dramatic Vinchu Kata (Scorpion's Tail) spur stretches 1.5 km out into rolling cloud layers.", "story": "Lohagad, the Iron Fort, is entered through four majestic gates: Ganesh, Narayan, Hanuman, and Maha Darwaja. On its southwest precipice the Vinchu Kata, or scorpion's tail, runs out as a narrow fortified spur into the sky. The Buddhist Bhaje rock caves, over two thousand years old, sit right below.", "highlights": ["Four monumental medieval gates with anti-elephant iron spikes", "Walking the 1.5 km knife-edge Vinchu Kata spur suspended over valleys", "Ancient water cisterns and Laxmi Kothi chambers carved into basalt", "Stunning panorama of Pawna dam and neighboring Visapur fortress"], "route": [["07:30", "Meet at Malavli / Lonavala station, transfer to Lohagadwadi"], ["09:00", "Ascend stone steps through the four monumental royal gateways"], ["10:30", "Reach summit plateau, explore Laxmi Kothi and water cisterns"], ["11:30", "Walk the narrow Vinchu Kata scorpion-tail spur with gusting winds"], ["13:30", "Descend to base village for fresh village bhakri and hot jhunka"]], "carry": "Hat, sunglasses, sunscreen, light wind jacket, comfortable walking shoes, camera, 2L water."}, {"num": "07", "slug": "sinhagad", "name": "Sinhagad Fort", "devanagari": "\u0938\u093f\u0902\u0939\u0917\u0921 \u00b7 \u0928\u0930\u0935\u0940\u0930 \u0924\u093e\u0928\u093e\u091c\u0940 \u092e\u093e\u0933\u0941\u0938\u0930\u0947", "tag": "THE LION'S GATEWAY", "category": "HISTORIC BATTLE CITADEL", "elevation": "1,312 M", "coordinates": "18\u00b022'01\"N 73\u00b045'29\"E", "difficulty": "EASY\u2013MODERATE", "dif_level": 2, "duration": "HALF DAY", "season": "JUN \u2014 FEB", "reach": "HAVELI, PUNE", "group": "MAX 10 EXPLORERS", "includes": "Historian Guide, Battle Walk Narrative, Traditional Kanda Bhaji & Matka Dahi", "image": "assets/images/sinhagad-lion-fort.jpg", "isNew": false, "desc": "Perched on a sheer cliff where Tanaji Malusare fought the historic 1670 battle. Towering Kalyan Darwaja gate, mist-wrapped stone fortifications, and traditional hot pithla bhakri on the summit.", "story": "Once called Kondhana, the fort was renamed Sinhagad after the 1670 battle in which Tanaji Malusare scaled the sheer 300 m western cliff by night. Tanaji fell, but the fort was won. Today you can see his memorial, walk through the Kalyan Darwaja, and taste hot kanda bhaji and clay-pot curd under storm light.", "highlights": ["Monumental Kalyan Darwaja gateway overlooking the Khadakwasla lake", "Historic memorial and samadhi of Narveer Tanaji Malusare", "Deep stepwells and water tanks carved directly into volcanic rock", "Iconic rural culinary tradition: pithla bhakri and fresh matka curd"], "route": [["06:00", "Early morning meetup at Pune Swargate or Sinhagad foothills"], ["06:45", "Climb the winding ridge trail through historic stone paths and trees"], ["08:30", "Arrive at Pune Darwaja, explore the ancient citadels and viewpoints"], ["10:00", "Visit Tanaji Malusare memorial, scenic breakfast at Kalyan Darwaja"], ["12:00", "Relaxed descent down the shaded mountain ridge to base"]], "carry": "Light athletic shoes, sun hat, light layer for windy summit, camera, 1.5L hydration."}, {"num": "08", "slug": "ridge", "name": "Sahyadri Starlight Ridge", "devanagari": "\u0938\u0939\u094d\u092f\u093e\u0926\u094d\u0930\u0940 \u0924\u093e\u0930\u093e \u0915\u091f\u0915 \u00b7 \u0916\u0917\u094b\u0932 \u0936\u093f\u092c\u093f\u0930", "tag": "CONTINENTAL DARK SKY SANCTUARY", "category": "CELESTIAL HIGH-ALTITUDE BIVOUAC", "elevation": "1,400 M", "coordinates": "19\u00b005'N 73\u00b038'E", "difficulty": "MODERATE", "dif_level": 3, "duration": "2 DAYS \u00b7 1 NIGHT", "season": "NOV \u2014 MAY (NEW MOON)", "reach": "CONTINENTAL DIVIDE", "group": "MAX 10 EXPLORERS", "includes": "Astronomy Educator, High-Power Telescope Sessions, Alpine Tents, Fireside Meals", "image": "assets/images/hero-starry-mountain.jpg", "isNew": false, "desc": "The Western Ghats ridgelines under the arching Milky Way. Pristine high-altitude Bortle 3 dark sky wilderness where ancient volcanic mountains touch the cosmos in deep astronomical stillness.", "story": "Our quiet camp on a high ridge along the continental divide, far from city light pollution. Kept pristine and wild, this expedition is scheduled during new moon windows. Expect long stargazing nights, a guided tour of galaxies and nebulae through optical telescopes, and steaming tea at dawn.", "highlights": ["Arching Milky Way galactic core overhead in Bortle-3 dark sky", "Guided astronomy tour observing planets and deep-sky nebulae", "Small-group alpine tent camp with campfire and mountain tea", "Watching the golden Brahma Muhurta sunrise across volcanic peaks"], "route": [["Day 1 14:30", "Afternoon rendezvous, scenic climb to the secluded ridgeline"], ["Day 1 17:30", "Pitch alpine tents, witness panoramic golden hour and sunset"], ["Day 1 20:00", "Hot dinner, begin stargazing and astrophotography workshop"], ["Day 2 06:00", "Dawn meditation and hot masala tea as sun rises over Deccan"], ["Day 2 09:00", "Camp strike, leisurely descent through wildflowers to transport"]], "carry": "Insulated down jacket or fleece, warm beanie and gloves, red-light headlamp, sleeping pad/bag, personal thermos, camera with manual controls."}, {"num": "09", "slug": "kalavantin", "name": "Prabalgad & Kalavantin Durg", "devanagari": "\u0915\u0932\u093e\u0935\u0902\u0924\u0940\u0923 \u0926\u0941\u0930\u094d\u0917 \u00b7 \u0938\u0941\u0933\u0915\u093e \u092a\u094d\u0930\u0938\u094d\u0924\u0930", "tag": "THE NEEDLE OF HEAVEN", "category": "VOLCANIC NEEDLE PINNACLE", "elevation": "700 M", "coordinates": "18\u00b058'36\"N 73\u00b013'08\"E", "difficulty": "CHALLENGING", "dif_level": 4, "duration": "1 DAY", "season": "OCT \u2014 MAR", "reach": "PANVEL (MUMBAI SUBURB)", "group": "MAX 10 EXPLORERS", "includes": "Certified Rock-Scramble Guides, Safety Spotting Ropes, Prabalmachi Village Lunch", "image": "assets/images/trail-kalavantin-durg.jpg", "isNew": true, "desc": "Known as the Climb to Heaven \u2014 vertiginous 80-degree rock-cut steps carved directly into a 2,300-foot sheer volcanic needle. Fiery sunset rays illuminate emerald valleys and neighboring Prabalgad fortress in dramatic contrast.", "story": "Renowned worldwide as the 'Climb to Heaven', Kalavantin Durg is a steep 700-meter volcanic needle pinnacle whose vertiginous 80-degree rock-cut steps are carved directly into sheer basalt rock without guardrails. Originally an observation outpost for the adjoining Prabalgad fortress, reaching the summit requires calm composure, three-point contact, and steady nerve.", "highlights": ["Ascending the world-famous rock-hewn steps carved directly into a vertical spire", "Dramatic view across to the colossal plateau ramparts of Prabalgad", "Pristine dawn light illuminating emerald valleys and distant Panvel plains", "Adrenaline-filled technical scrambling with certified mountain safety leaders"], "route": [["05:30", "Meet at Panvel railway station, transfer to Thakurwadi basecamp"], ["06:15", "Forest trek up to the mid-way village of Prabalmachi, quick tea"], ["07:45", "Technical safety briefing at the base of the volcanic pinnacle"], ["08:00", "Ascend dramatic rock-cut stairs with ropes and guide spotting"], ["09:30", "Reach summit needle, soak in views of Prabalgad, Chanderi, and Karnala"], ["11:00", "Careful, disciplined descent back to Prabalmachi for hot lunch"]], "carry": "Vibram or high-grip hiking boots, fingerless climbing/scrambling gloves, 2.5L water with electrolytes, sunglasses, small daypack securely buckled."}, {"num": "10", "slug": "matheran", "name": "Matheran \u2014 Garbett Plateau", "devanagari": "\u092e\u093e\u0925\u0947\u0930\u093e\u0928 \u00b7 \u0917\u093e\u0930\u092c\u0947\u091f \u092a\u0920\u093e\u0930", "tag": "KNIFE-EDGE CLOUD WALK", "category": "CLOUD RIDGE WALK", "elevation": "800 M", "coordinates": "18\u00b059'12\"N 73\u00b019'35E", "difficulty": "MODERATE", "dif_level": 2, "duration": "1 FULL DAY", "season": "JUL \u2014 FEB", "reach": "BHIVPURI \u21c4 MATHERAN", "group": "MAX 10 EXPLORERS", "includes": "Trail Guide, Waterfall Escort, Matheran Hill Station Pass, Forest Lunch", "image": "assets/images/trail-matheran-garbett.jpg", "isNew": true, "desc": "A breathtaking knife-edge walk high above the clouds. Red laterite mountain trail climbing from Bhivpuri waterfalls up to the windblown Garbett Point, looking out over rolling monsoon valleys and emerald mist.", "story": "One of the most exhilarating cliff-walks in the northern Sahyadris, the Garbett Point trek begins in the quiet agrarian valleys of Bhivpuri and ascends past cascading waterfalls to reach the razor-sharp Garbett Plateau. Trekkers walk along a dramatic knife-edge ridge with sheer vertical drops on either side, before climbing into Matheran's red-soil colonial forest reserve.", "highlights": ["Walking the thrilling narrow knife-edge spur of Garbett Plateau in dense fog", "Scenic valley trail passing Dhom dam lake and lush monsoon paddy terraces", "Climbing up from the plains directly into Asia's only automobile-free hill station", "Walking beneath ancient canopy trees with red laterite earth underfoot"], "route": [["06:15", "Meet at Bhivpuri Road railway station, cross the quiet railway crossing"], ["07:00", "Hike along Dhom dam lake, crossing seasonal mountain rivulets"], ["09:00", "Reach Sagachiwadi village, short break with bananas and electrolyte water"], ["10:15", "Ascend the steep gully to Garbett plateau ridge, walk the knife edge"], ["12:00", "Summit Garbett Point, entry into Matheran forest reserve, warm lunch"], ["15:00", "Stroll to Dasturi Naka or toy train station, return cab to Neral"]], "carry": "High-ankle trekking boots with mud grip, rain poncho or shell, quick-dry clothes, extra socks, 2L water, daypack with rain cover."}, {"num": "11", "slug": "torna", "name": "Torna Fort \u2014 Prachandagad", "devanagari": "\u0924\u094b\u0930\u0923\u093e \u0926\u0941\u0930\u094d\u0917 \u00b7 \u092a\u094d\u0930\u091a\u0902\u0921\u0917\u0921", "tag": "FIRST CONQUEST OF SWARAJYA", "category": "COLOSSAL MOUNTAIN CITADEL", "elevation": "1,403 M", "coordinates": "18\u00b016'33\"N 73\u00b037'02\"E", "difficulty": "CHALLENGING", "dif_level": 4, "duration": "1 FULL DAY", "season": "SEP \u2014 FEB", "reach": "VELHE, PUNE", "group": "MAX 10 EXPLORERS", "includes": "Historian Guide, Rock Gully Spotting Ropes, Fort Heritage Walk, Hot Velhe Lunch", "image": "assets/images/trail-torna-fort.jpg", "isNew": true, "desc": "The highest fort in Pune district, captured by Chhatrapati Shivaji Maharaj at age 16. Famous for the immense Budhla Machi ridge and wildflower ramparts glowing in deep gold and crimson sunset light.", "story": "Truly living up to its name 'Prachandagad' (The Colossal Fort), Torna is the highest fort in Pune district and the historic citadel captured by Chhatrapati Shivaji Maharaj in 1646 at age 16, marking the founding conquest of the Maratha Empire. The fort features the iconic 'Budhla Machi'\u2014a massive fortified rock spur resembling an inverted clay pot, and the windswept Mengai Devi temple plateau.", "highlights": ["Standing in the citadel where the founding spark of Maratha Swarajya was ignited", "Exploring the awe-inspiring Budhla Machi owl-shaped fortification ridge", "Challenging ascent through rugged rock gullies and ancient Bini Darwaja", "Sweeping views of neighboring Rajgad fort, Sinhagad, and Bhatghar waters"], "route": [["05:30", "Pickup from Pune Swargate, scenic dawn drive to Velhe village"], ["07:00", "Register at base, start steep ascent through rocky mountain slopes"], ["09:30", "Negotiate rock cut steps and iron chains to pass through Bini Darwaja"], ["10:30", "Summit Mengai temple plateau, explore Kothi and ancient stone bastions"], ["12:00", "Trek dramatic Budhla Machi ridge, packed lunch with mountain view"], ["14:00", "Careful descent back to Velhe, refreshing kokum sherbet and drive home"]], "carry": "Sturdy trekking shoes, electrolyte salts, knee braces for steep descent, sun protection, 3L water bottle, light wind jacket."}, {"num": "12", "slug": "raigad", "name": "Raigad Fort \u2014 Capital Bastion", "devanagari": "\u0930\u093e\u092f\u0917\u0921 \u00b7 \u0926\u0941\u0930\u094d\u0917\u0930\u093e\u091c \u0930\u093e\u091c\u0927\u093e\u0928\u0940", "tag": "SOVEREIGN MARATHA CAPITAL", "category": "ROYAL CAPITAL FORTRESS", "elevation": "820 M", "coordinates": "18\u00b014'09\"N 73\u00b026'30\"E", "difficulty": "MODERATE", "dif_level": 2, "duration": "1\u20132 DAYS", "season": "OCT \u2014 MAR", "reach": "MAHAD, RAIGAD", "group": "MAX 10 EXPLORERS", "includes": "Heritage Historian Guide, Archaeological Permits, Fort Homestay Lunch", "image": "assets/images/trail-raigad-fort.jpg", "isNew": true, "desc": "The sovereign capital of the Maratha Empire. Imposing Maha Darwaja stone gateway, vertical basalt battlements, cascading seasonal waterfalls, and the sacred samadhi monument in golden sunrise glory.", "story": "Designated by Chhatrapati Shivaji Maharaj as the capital of the Maratha Empire and the site of his grand coronation in 1674. Rising like an impregnable natural island above the surrounding Sahyadri gorges, Raigad was hailed as the 'Gibraltar of the East'. Trekkers ascend 1,500 rock steps through the monumental Maha Darwaja, exploring the royal palace, Takmak Tok cliff, and sacred monuments.", "highlights": ["The monumental Maha Darwaja, an architectural marvel built into natural cliffs", "The sacred Samadhi of Chhatrapati Shivaji Maharaj and the memorial temple", "Standing at Takmak Tok, a dizzying cliff overhang plunging into the valley", "The expansive ruins of the royal darbar, market place, and Gangasagar lake"], "route": [["06:00", "Departure from Pune/Mumbai via picturesque Tamhini/Varandha ghat"], ["09:30", "Arrive at Pachad base, heritage briefing at Jijabai's palace ruins"], ["10:15", "Climb historic 1,450 stone steps through serpentine bastions"], ["12:00", "Pass through Maha Darwaja into royal capital, explore Raj Bhavan"], ["13:30", "Traditional Maharashtrian lunch on summit, visit Takmak Tok & Jagdishwar"], ["16:00", "Descend via steps (or optional heritage ropeway), return journey"]], "carry": "Comfortable walking shoes, breathable clothing, sun umbrella/cap, 2.5L water, camera, light backpack."}, {"num": "13", "slug": "visapur", "name": "Visapur Fort \u2014 Waterfall Staircase", "devanagari": "\u0935\u093f\u0938\u093e\u092a\u0942\u0930 \u00b7 \u0927\u092c\u0927\u092c\u093e \u092a\u093e\u092f\u0930\u093f\u092f\u093e \u0926\u0941\u0930\u094d\u0917", "tag": "THE MONSOON WATERFALL CLIMB", "category": "WATERFALL STAIRCASE TREK", "elevation": "1,084 M", "coordinates": "18\u00b043'20\"N 73\u00b029'30\"E", "difficulty": "MODERATE", "dif_level": 2, "duration": "1 DAY", "season": "JUN \u2014 FEB (PRIME JUL\u2013AUG)", "reach": "MALAVLI \u21c4 LONAVALA", "group": "MAX 10 EXPLORERS", "includes": "Wet-Rock Waterfall Guides, Mountain Stream Escort, Hot Pithla Bhakri Lunch", "image": "assets/images/trail-visapur-waterfall.jpg", "isNew": true, "desc": "Famous for the exhilarating monsoon waterfall climb where trekkers wade up ancient stone stairs carved through gushing mountain streams, arriving at massive fortress ramparts above Lohagad.", "story": "Built as the larger and higher twin fortress to neighboring Lohagad, Visapur is celebrated for its extraordinary monsoon trail where the ancient rock-cut stone staircase transforms into an active, gushing waterfall during the rains. Trekkers climb up against the flowing mountain current under cool spray, emerging onto broad ramparts overlooking the Bor Ghat.", "highlights": ["Climbing against an active cascading waterfall directly over ancient stone steps", "Massive plateau with intact peripheral stone fortification walls and bastions", "Spectacular aerial perspective looking down upon neighboring Lohagad fortress", "Carved Buddhist caves, water cisterns, and lush green monsoon meadows"], "route": [["07:00", "Meet at Malavli railway station, brief walk to Bhaje village trail"], ["08:00", "Forest trail begins, transitioning into the gushing rocky waterfall gorge"], ["09:30", "Scramble up waterfall stairs with continuous cold mountain water"], ["10:45", "Reach broad summit plateau, explore massive stone walls and cannons"], ["12:30", "Packed lunch with panoramic view of Pawna dam and Lohagad"], ["14:00", "Descend via Patan village route, hot tea and pakodas at base"]], "carry": "High-grip wet-rock trekking shoes, waterproof phone pouch, dry clothes in car, rain jacket, 2L water, energy bars."}];
+let currentSlideIndex = 0;
+let currentDrawerIndex = 0;
+
+/* PAGE SWITCHER */
+function switchPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + pageId);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  try {
+    history.pushState(null, null, '#' + pageId);
+  } catch(e) {}
+}
+
+/* CHECK HASH ON LOAD */
+window.addEventListener('DOMContentLoaded', () => {
+  const hash = window.location.hash.replace('#', '');
+  if (hash === 'guide') switchPage('guide');
+  else if (hash === 'trails' || hash.startsWith('trail-')) switchPage('trails');
+  else switchPage('hero');
+});
+
+/* ============================================================
+   PAGE 1: DIURNAL CLOCK ENGINE
+   ============================================================ */
+(function initDiurnal() {
+  const track = document.getElementById('hero-clock-track');
+  const thumb = document.getElementById('hero-clock-thumb');
+  const heroBg = document.getElementById('hero-bg');
+  if (!track || !thumb || !heroBg) return;
+
+  let progress = 0.15; // default dusk/starlight
+  function updateProgress(p) {
+    progress = Math.max(0, Math.min(1, p));
+    thumb.style.left = (progress * 100) + '%';
+
+    if (progress < 0.35) {
+      heroBg.style.filter = 'brightness(0.9) contrast(1.15)';
+    } else if (progress < 0.7) {
+      const t = (progress - 0.35) / 0.35;
+      heroBg.style.filter = `brightness(${0.9 + t * 0.4}) contrast(${1.15 - t * 0.1}) sepia(${t * 0.35})`;
+    } else {
+      heroBg.style.filter = 'brightness(1.2) contrast(1.05) saturate(1.25)';
+    }
+  }
+
+  track.addEventListener('click', (e) => {
+    const r = track.getBoundingClientRect();
+    updateProgress((e.clientX - r.left) / r.width);
+  });
+})();
+
+/* ============================================================
+   PAGE 2: JOURNEY SCRUBBING ENGINE
+   ============================================================ */
+const J_BEATS = [
+  {
+    dv1: 'दैनंदिन', h2: 'City Gridlock', dv2: 'संसार',
+    p: 'Bumper to bumper on the Western Express Highway. Red brake lights reflecting off rain-slick asphalt. 7:42 PM, horns blaring, nowhere to move.',
+    m1: '86 dB', m2: '88 bpm', m3: '14'
+  },
+  {
+    dv1: 'दैनंदिन', h2: 'The Office Grind', dv2: 'बंध',
+    p: 'Late night under flickering fluorescent tubes. 38 open browser tabs, cold black coffee, quarterly spreadsheets, and a mind longing for open horizon.',
+    m1: '72 dB', m2: '94 bpm', m3: '38'
+  },
+  {
+    dv1: 'आरंभ', h2: 'Misty Trailhead', dv2: 'प्रस्थान',
+    p: '5:10 AM at the basecamp foothills. Engine turned off. Cool dewy mountain air floods the lungs. The silence is loud, immense, and startling.',
+    m1: '24 dB', m2: '66 bpm', m3: '0'
+  },
+  {
+    dv1: 'प्रयास', h2: 'The Emerald Ascent', dv2: 'आरोहण',
+    p: 'Ancient basalt stone stairs cut into the mountain spine. Monsoon mist curling through wild fern groves. Rhythm in your boots, lungs breathing deep.',
+    m1: '18 dB', m2: '115 bpm', m3: '0'
+  },
+  {
+    dv1: 'प्रकाश', h2: 'First Light & Cloud Sea', dv2: 'उषःकाल',
+    p: 'Brahma Muhurta breaking over an infinite ocean of rolling white clouds. Golden rays piercing the fog, touching ancient Maratha battlements.',
+    m1: '10 dB', m2: '60 bpm', m3: '0'
+  },
+  {
+    dv1: 'कैवल्य', h2: 'The High Summit Ridge', dv2: 'मौन',
+    p: 'Wildflowers blooming along the sheer precipice. Warm golden light on your skin, boundless silence across the Sahyadri range. Nothing to prove, nowhere to be.',
+    m1: '6 dB', m2: '52 bpm', m3: '0'
+  }
+];
+
+let curJourneyIdx = 0;
+function setJourneyBeat(idx) {
+  curJourneyIdx = Math.max(0, Math.min(5, idx));
+  const pls = document.querySelectorAll('.kv-pl');
+  pls.forEach((p, i) => p.classList.toggle('active', i === curJourneyIdx));
+
+  const pct = (curJourneyIdx / 5) * 100;
+  document.getElementById('journey-fill').style.width = pct + '%';
+  document.getElementById('journey-knob').style.left = pct + '%';
+
+  const tks = document.querySelectorAll('#journey-ticks span');
+  tks.forEach((s, i) => s.classList.toggle('on', i === curJourneyIdx));
+
+  const b = J_BEATS[curJourneyIdx];
+  const txt = document.getElementById('journey-txt');
+  txt.classList.add('o');
+  setTimeout(() => {
+    document.getElementById('j-dv1').textContent = b.dv1;
+    document.getElementById('j-h2').textContent = b.h2;
+    document.getElementById('j-dv2').textContent = b.dv2;
+    document.getElementById('j-p').textContent = b.p;
+    document.getElementById('j-m1').textContent = b.m1;
+    document.getElementById('j-m2').textContent = b.m2;
+    document.getElementById('j-m3').textContent = b.m3;
+    txt.classList.remove('o');
+  }, 150);
+}
+
+document.getElementById('journey-bar').addEventListener('click', (e) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const ratio = (e.clientX - r.left) / r.width;
+  setJourneyBeat(Math.round(ratio * 5));
+});
+document.querySelectorAll('#journey-ticks span').forEach((s, i) => {
+  s.addEventListener('click', () => setJourneyBeat(i));
+});
+
+/* ============================================================
+   PAGE 3: MIA KWAN SCROLL SNAP & RAIL INTERSECTION OBSERVER
+   ============================================================ */
+const scrollWrap = document.getElementById('trails-scroll-wrap');
+const slides = document.querySelectorAll('.slide');
+const railItems = document.querySelectorAll('.rail-item');
+const cornerCounter = document.getElementById('corner-counter');
+
+function updateActiveSlide(idx) {
+  if (idx < 0 || idx >= TRAILS.length) return;
+  currentSlideIndex = idx;
+  const numPad = String(idx + 1).padStart(2, '0');
+  cornerCounter.textContent = `${numPad} / 13`;
+
+  railItems.forEach((r, i) => {
+    const isOn = (i === idx);
+    r.classList.toggle('on', isOn);
+    if (isOn) {
+      r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+}
+
+const slideObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const idx = parseInt(entry.target.dataset.index, 10);
+      updateActiveSlide(idx);
+    }
+  });
+}, {
+  root: scrollWrap,
+  threshold: 0.55
+});
+
+slides.forEach(s => slideObserver.observe(s));
+
+function scrollToSlide(idx) {
+  if (idx >= 0 && idx < slides.length) {
+    slides[idx].scrollIntoView({ behavior: 'smooth' });
+    updateActiveSlide(idx);
+  }
+}
+
+function nextSlide() {
+  if (currentSlideIndex < slides.length - 1) {
+    scrollToSlide(currentSlideIndex + 1);
+  }
+}
+
+function prevSlide() {
+  if (currentSlideIndex > 0) {
+    scrollToSlide(currentSlideIndex - 1);
+  }
+}
+
+/* COLOR MODE TOGGLE */
+let isAllVibrant = false;
+function toggleColorMode() {
+  isAllVibrant = !isAllVibrant;
+  document.body.classList.toggle('all-vibrant', isAllVibrant);
+  const btn = document.getElementById('color-toggle');
+  btn.textContent = isAllVibrant ? '● Color: Always Radiant' : '◐ Color: Hover Only';
+}
+
+/* ============================================================
+   EXPEDITION DRAWER (#dt) CONTROLLER
+   ============================================================ */
+function openDrawer(idx) {
+  currentDrawerIndex = (idx + TRAILS.length) % TRAILS.length;
+  const t = TRAILS[currentDrawerIndex];
+
+  document.getElementById('dt-top-title').textContent = t.name;
+  document.getElementById('dt-top-dev').textContent = t.devanagari;
+  document.getElementById('dt-tag').textContent = t.tag;
+  document.getElementById('dt-h3').innerHTML = `${t.name}<small>${t.devanagari}</small>`;
+  document.getElementById('dt-desc').textContent = t.desc;
+  document.getElementById('dt-story').textContent = t.story;
+  document.getElementById('dt-coords').textContent = `${t.coordinates} · Elevation ${t.elevation}`;
+  document.getElementById('dt-carry').textContent = t.carry;
+
+  // Specs
+  document.getElementById('dt-specs').innerHTML = `
+    <dt>Elevation · उंची</dt><dd>${t.elevation}</dd>
+    <dt>Coordinates · स्थान</dt><dd>${t.coordinates}</dd>
+    <dt>Category · प्रकार</dt><dd>${t.category}</dd>
+    <dt>Difficulty · काठिण्य</dt><dd>${t.difficulty} (Level ${t.dif_level}/4)</dd>
+    <dt>Duration · कालावधी</dt><dd>${t.duration}</dd>
+    <dt>Best Season · काळ</dt><dd>${t.season}</dd>
+    <dt>Group · तुकडी</dt><dd>${t.group}</dd>
+    <dt>Inclusions · समावेश</dt><dd>${t.includes}</dd>
+  `;
+
+  // Difficulty Meter
+  document.getElementById('dt-diff-meter').innerHTML = [1,2,3,4].map(l =>
+    `<u class="${l <= t.dif_level ? 'on' : ''}"></u>`
+  ).join('');
+
+  // Route
+  document.getElementById('dt-route').innerHTML = t.route.map(r =>
+    `<li><b>${r[0]}</b><span>${r[1]}</span></li>`
+  ).join('');
+
+  // Highlights
+  document.getElementById('dt-highlights').innerHTML = t.highlights.map(h =>
+    `<li><b>✦</b><span>${h}</span></li>`
+  ).join('');
+
+  // 7-Photo Masonry Gallery
+  const galEl = document.getElementById('dt-gallery');
+  const photos = [
+    { src: t.image, cap: `${t.name} — Master Landscape View`, span: 'span-2' },
+    { src: `assets/images/gallery/${t.slug}/1.jpg`, cap: 'Ascent trail and cliff approach', span: 'aspect-3-4' },
+    { src: `assets/images/gallery/${t.slug}/2.jpg`, cap: 'Rock-cut steps and ancient battlements', span: 'aspect-3-4' },
+    { src: `assets/images/gallery/${t.slug}/3.jpg`, cap: 'High altitude panorama and cloud layers', span: 'span-2' },
+    { src: `assets/images/gallery/${t.slug}/4.jpg`, cap: 'Wildflower ridge and weathered basalt', span: 'aspect-1-1' },
+    { src: `assets/images/gallery/${t.slug}/5.jpg`, cap: 'Water reservoirs and stone bastions', span: 'aspect-1-1' },
+    { src: `assets/images/gallery/${t.slug}/6.jpg`, cap: 'Sunset golden hour glow on summit', span: 'span-2' }
+  ];
+
+  galEl.innerHTML = photos.map(p => `
+    <div class="gallery-item ${p.span}" onclick="openLightbox('${p.src}')">
+      <img src="${p.src}" alt="${p.cap}" onerror="this.onerror=null;this.src='${t.image}';">
+      <div class="gallery-caption">${p.cap}</div>
+    </div>
+  `).join('');
+
+  // Continue the Walk (Other 3 trails)
+  const nxtIdxs = [1, 2, 3].map(k => (currentDrawerIndex + k) % TRAILS.length);
+  document.getElementById('dt-continue-grid').innerHTML = nxtIdxs.map(i => {
+    const ot = TRAILS[i];
+    return `
+      <div class="cw-card" onclick="openDrawer(${i})">
+        <img src="${ot.image}" alt="${ot.name}">
+        <div class="cw-cap">
+          <h6>${ot.name}</h6>
+          <small>${ot.elevation} · ${ot.category}</small>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const dt = document.getElementById('dt');
+  dt.classList.add('on');
+  dt.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer() {
+  document.getElementById('dt').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+function nextDrawer() {
+  openDrawer(currentDrawerIndex + 1);
+}
+
+function prevDrawer() {
+  openDrawer(currentDrawerIndex - 1);
+}
+
+function bookFromDrawer() {
+  const t = TRAILS[currentDrawerIndex];
+  closeDrawer();
+  openBooking(t.name);
+}
+
+/* LIGHTBOX */
+function openLightbox(src) {
+  const lb = document.getElementById('lb');
+  document.getElementById('lb-img').src = src;
+  lb.classList.add('on');
+}
+function closeLightbox() {
+  document.getElementById('lb').classList.remove('on');
+}
+
+/* BOOKING MODAL */
+function openBooking(summitName) {
+  const modal = document.getElementById('book-modal');
+  const sel = document.getElementById('bm-summit');
+  for (let i = 0; i < sel.options.length; i++) {
+    if (sel.options[i].text.includes(summitName) || summitName.includes(sel.options[i].text.split('—')[0].trim())) {
+      sel.selectedIndex = i;
+      break;
+    }
+  }
+  modal.classList.add('on');
+}
+function closeBooking() {
+  document.getElementById('book-modal').classList.remove('on');
+}
+
+function sendBooking() {
+  const summit = document.getElementById('bm-summit').value;
+  const name = document.getElementById('bm-name').value.trim() || 'Sahyadri Explorer';
+  const phone = document.getElementById('bm-phone').value.trim() || 'Not Provided';
+  const date = document.getElementById('bm-date').value.trim() || 'Upcoming Weekend';
+  const party = document.getElementById('bm-party').value;
+
+  const msg = `Namaste Kaivalya Collective! I would like to reserve a spot for the ${summit} expedition.\n\nName: ${name}\nPhone: ${phone}\nDate: ${date}\nBatch Size: ${party} explorers.`;
+  const url = `https://wa.me/917410123901?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+  closeBooking();
+}
+
+/* PRICING CALCULATOR */
+function updatePrice() {
+  const perHead = parseInt(document.getElementById('calc-summit').value, 10);
+  const count = parseInt(document.getElementById('calc-count').value, 10) || 1;
+  const raw = perHead * count;
+  const discount = count >= 4 ? raw * 0.1 : 0;
+  const total = raw - discount;
+  const note = count >= 4 ? '<small style="font-size:11px;color:var(--sf)"> (10% Squad Discount Applied)</small>' : '';
+  document.getElementById('calc-total').innerHTML = `₹${total.toLocaleString('en-IN')}${note}`;
+}
+document.getElementById('calc-summit').addEventListener('change', updatePrice);
+
+/* KEYBOARD ESCAPE LISTENER */
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeDrawer();
+    closeLightbox();
+    closeBooking();
+  } else if (e.key === 'ArrowRight' && document.getElementById('dt').classList.contains('on')) {
+    nextDrawer();
+  } else if (e.key === 'ArrowLeft' && document.getElementById('dt').classList.contains('on')) {
+    prevDrawer();
+  }
+});
+</script>
+</body>
+</html>
